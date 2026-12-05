@@ -1,5 +1,6 @@
-import { AnimatePresence, motion } from "framer-motion";
-import { useEffect, useState } from "react";
+import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion";
+import type { MotionValue } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import Carousel from "../components/Carousel";
 import { openEnquiry } from "../components/Enquiry";
@@ -8,6 +9,7 @@ import { Arrow, CountUp, Reveal, ease } from "../components/ui";
 import { branches } from "../data/branches";
 import { real } from "../data/images";
 import { gallery, posts, reviews } from "../data/site";
+import "../christmas-home.css";
 
 // Home page laid out like the gym's original site (seomantras.in/evolution-fitness), in the navy theme.
 
@@ -42,9 +44,27 @@ const counts = [
 ];
 
 const branchRows = [
-  { b: branches[0], img: real.kslStrength, title: "KS Layout Branch", flip: false },
-  { b: branches[1], img: real.knrBuilding, title: "Kanakpura Branch", flip: true },
+  { b: branches[0], img: real.kslStrength },
+  { b: branches[1], img: real.knrBuilding },
 ];
+
+const sceneFrames = ["scene-01.jpg", "scene-seq-04.jpg", "scene-seq-07.jpg", "scene-06-v2.jpg"].map((file) => `/christmas/${file}`);
+const mobileSceneFrames = ["scene-mobile-01.jpg", "scene-mobile-seq-04.jpg", "scene-mobile-seq-07.jpg", "scene-mobile-06-v2.jpg"].map((file) => `/christmas/${file}`);
+
+function SceneFrame({ source, mobileSource, index, progress }: { source: string; mobileSource: string; index: number; progress: MotionValue<number> }) {
+  const last = sceneFrames.length - 1;
+  const step = 1 / last;
+  const input = index === 0 ? [0, step] : index === last ? [1 - step, 1] : [(index - 1) * step, index * step, (index + 1) * step];
+  const output = index === 0 ? [1, 0] : index === last ? [0, 1] : [0, 1, 0];
+  const opacity = useTransform(progress, input, output);
+
+  return (
+    <picture className="ef-season-frame-picture">
+      <source media="(max-width: 760px)" srcSet={mobileSource} />
+      <motion.img className="ef-season-frame" src={source} alt="" aria-hidden="true" style={{ opacity }} />
+    </picture>
+  );
+}
 
 function Divider() {
   return (
@@ -76,6 +96,25 @@ const fmtDate = (d: string) => {
 
 export default function Home() {
   const [lb, setLb] = useState<number | null>(null);
+  const [reducedMotion, setReducedMotion] = useState(false);
+  const storyRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({ target: storyRef, offset: ["start start", "end end"] });
+  const sceneProgress = useTransform(scrollYProgress, [0, 0.65], [0, 1]);
+  const sceneScale = useTransform(scrollYProgress, [0, 0.65], [1, 1.08]);
+  const glowOpacity = useTransform(scrollYProgress, [0.14, 0.23, 0.38, 0.56], [0, 0.95, 0.76, 0]);
+  const glowScale = useTransform(scrollYProgress, [0.14, 0.38, 0.56], [0.7, 1.1, 1.5]);
+  const copyOpacity = useTransform(scrollYProgress, [0.65, 0.74], [1, 0]);
+  const copyY = useTransform(scrollYProgress, [0.65, 0.74], [0, -18]);
+  const storyChromeOpacity = useTransform(scrollYProgress, [0.7, 0.8], [1, 0]);
+
+  useEffect(() => {
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const updateMotion = () => setReducedMotion(media.matches);
+    updateMotion();
+    media.addEventListener("change", updateMotion);
+
+    return () => media.removeEventListener("change", updateMotion);
+  }, []);
 
   useEffect(() => {
     if (lb === null) return;
@@ -89,35 +128,51 @@ export default function Home() {
   }, [lb]);
 
   return (
-    <div className="ef">
-      {/* ---------- BRANCH BANNERS ---------- */}
-      <section className="ef-hero">
-        {branchRows.map(({ b, img, title, flip }, i) => (
-          <div className={`ef-hero-row ${flip ? "flip" : ""}`} key={b.slug}>
-            <Link to={`/branches/${b.slug}`} className="ef-hero-img">
-              <motion.img src={img} alt={`${b.name} branch`} initial={{ scale: 1.08 }} animate={{ scale: 1 }} transition={{ duration: 1.6, ease }} />
-              <motion.p
-                className="ef-banner-title ef-branch-name"
-                initial={{ opacity: 0, x: flip ? -30 : 30 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.9, delay: 0.3 + i * 0.2, ease }}
-              >
-                <strong>{title}</strong>
-              </motion.p>
-            </Link>
-            <div className="ef-hero-panel">
-              <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.45 + i * 0.2, ease }}>
-                <p className="ef-banner-title">All-in-one, Full Service Fitness Center</p>
-                <p className="ef-learn">
-                  <Link to={`/branches/${b.slug}`}>Learn More&rArr;</Link>
-                </p>
-                <button className="ef-pill" onClick={() => openEnquiry()}>
-                  Request a Call
-                </button>
-              </motion.div>
-            </div>
+    <div className="ef ef-christmas-home">
+      {/* ---------- CHRISTMAS CAMPAIGN ---------- */}
+      <section className="ef-season-story" ref={storyRef}>
+        <div className={`ef-season-stage ${reducedMotion ? "reduced-motion" : ""}`}>
+          <motion.div className="ef-season-visual" style={{ scale: sceneScale }}>
+            {sceneFrames.map((source, index) => <SceneFrame key={source} source={source} mobileSource={mobileSceneFrames[index]} index={index} progress={sceneProgress} />)}
+          </motion.div>
+          <motion.div className="ef-season-shade" />
+          <div className="ef-season-grain" />
+          <motion.div className="ef-season-glow" aria-hidden="true" style={{ opacity: glowOpacity, scale: glowScale }} />
+          <div className="ef-season-layout">
+            <motion.div className="ef-season-copy" style={{ opacity: copyOpacity, y: copyY }}>
+              <h1>Make this <br /><em>Christmas</em> stronger.</h1>
+              <p className="ef-season-intro">Good things take work. Find your rhythm, train with people who know your name, and carry that strength into the new year.</p>
+              <div className="ef-season-actions">
+                <button className="ef-season-primary" onClick={() => openEnquiry()}>Talk to our team <Arrow size={17} /></button>
+                <a className="ef-season-secondary" href="#branches">Find your branch <span aria-hidden="true">↓</span></a>
+              </div>
+              <div className="ef-season-footnote"><span>Two Bengaluru locations</span><span>Coached training, every day</span></div>
+            </motion.div>
           </div>
-        ))}
+          <motion.div className="ef-season-scroll" style={{ opacity: storyChromeOpacity }}><span>Scroll to reveal the gym</span><i /></motion.div>
+          <motion.div className="ef-season-progress" style={{ scaleX: scrollYProgress, opacity: storyChromeOpacity }} />
+          <motion.div className="ef-season-endnote" aria-hidden="true" style={{ opacity: storyChromeOpacity }}><span>Strength is a gift you build.</span><span>Keep it moving</span></motion.div>
+        </div>
+      </section>
+
+      {/* ---------- BRANCHES ---------- */}
+      <section className="ef-season-branches" id="branches">
+        <div className="ef-container">
+          <div className="ef-branches-heading">
+            <div><h2>Two branches.<br /><em>One strong community.</em></h2></div>
+            <p>Choose the Evolution Fitness location that works for you. Both are built for focused training and real progress.</p>
+          </div>
+          <div className="ef-branch-grid">
+            {branchRows.map(({ b, img }) => (
+              <Link to={`/branches/${b.slug}`} className="ef-branch-card" key={b.slug}>
+                <img src={img} alt={`${b.name} branch`} />
+                <span className="ef-branch-index">{b.short}</span>
+                <span className="ef-branch-card-copy"><strong>{b.navLabel}</strong><span>{b.area}</span></span>
+                <span className="ef-branch-arrow" aria-hidden="true"><Arrow size={19} /></span>
+              </Link>
+            ))}
+          </div>
+        </div>
       </section>
 
       {/* ---------- FEATURE TILES ---------- */}
@@ -137,7 +192,7 @@ export default function Home() {
       {/* ---------- ABOUT ---------- */}
       <section className="ef-section ef-white" id="about">
         <div className="ef-container">
-          <Title sub="About us" title="Evolution Fitness" />
+          <Title title="Evolution Fitness" />
           <div className="ef-about">
             <Reveal className="ef-about-text">
               <p>
@@ -163,7 +218,7 @@ export default function Home() {
 
       {/* ---------- WHY CHOOSE US ---------- */}
       <section className="ef-why">
-        <div className="ef-why-img" style={{ backgroundImage: "url(/classic/why.jpg)" }} />
+        <div className="ef-why-img" style={{ backgroundImage: "url('/classic/Personal%20Trainer%20Coaching%20a%20Dumbbell%20Curl.png')" }} />
         <div className="ef-why-panel">
           <div className="ef-why-inner">
             <Reveal>
@@ -189,9 +244,9 @@ export default function Home() {
       </section>
 
       {/* ---------- GALLERY ---------- */}
-      <section className="ef-section ef-gallery" style={{ backgroundImage: "url(/classic/gallery-bg.jpg)" }}>
+      <section className="ef-section ef-gallery">
         <div className="ef-container">
-          <Title sub="Gallery" title="Our Gallery View" light />
+          <Title title="Our Gallery View" light />
           <Carousel autoplay={5000}>
             {gallery.map((g, i) => (
               <button className="ef-gallery-item" key={g.src} onClick={() => setLb(i)} aria-label={`Open photo: ${g.caption}`}>

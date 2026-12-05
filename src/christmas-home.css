@@ -1,0 +1,1140 @@
+/* Christmas campaign system is enabled only while the homepage is rendered. */
+body:has(.ef-christmas-home) {
+  --bg: #0d1511;
+  --bg-2: #0d1511;
+  --surface: #17211b;
+  --surface-2: #17211b;
+  --line: rgba(242, 238, 229, 0.13);
+  --line-strong: rgba(242, 238, 229, 0.28);
+  --text: #f2eee5;
+  --muted: #c3bfb7;
+  --dim: #9a9991;
+  --accent: #9b3540;
+  --accent-hover: #b5444f;
+  --accent-soft: rgba(155, 53, 64, 0.18);
+  --accent-ink: #fffaf3;
+  --grad: linear-gradient(115deg, #8e2935, #a53b45);
+  --display: "Barlow Condensed", Impact, sans-serif;
+  --body: "DM Sans", sans-serif;
+  color-scheme: dark;
+  background-color: #0d1511;
+  color: #f2eee5;
+}
+
+body:has(.ef-christmas-home)::before {
+  position: fixed;
+  z-index: 0;
+  inset: 84px 0 0;
+  pointer-events: none;
+  background-image: linear-gradient(rgba(9, 16, 12, 0.53), rgba(9, 16, 12, 0.76)), url("/christmas/scene-06-v2.jpg");
+  background-position: 58% center;
+  background-size: cover;
+  transform: scale(1.08);
+  transform-origin: center;
+  content: "";
+}
+
+body:has(.ef-christmas-home) #root {
+  position: relative;
+  z-index: 1;
+  background: transparent;
+}
+
+body:has(.ef-christmas-home) .nav {
+  background: rgba(17, 19, 16, 0.92);
+  border-color: rgba(209, 187, 139, 0.18);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+body:has(.ef-christmas-home) .nav.scrolled {
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.34);
+}
+
+body:has(.ef-christmas-home) .nav-link:hover,
+body:has(.ef-christmas-home) .nav-link.active {
+  color: #d1bb8b;
+}
+
+body:has(.ef-christmas-home) .nav-burger {
+  border-color: rgba(209, 187, 139, 0.38);
+}
+
+body:has(.ef-christmas-home) .nav-burger span {
+  background: #f2eee5;
+}
+
+body:has(.ef-christmas-home) .nav-actions .social {
+  border: 1px solid rgba(209, 187, 139, 0.34);
+  background: transparent;
+  color: #e3d4b3;
+}
+
+body:has(.ef-christmas-home) .nav-actions .social:hover {
+  border-color: #d1bb8b;
+  background: rgba(209, 187, 139, 0.1);
+}
+
+body:has(.ef-christmas-home) .nav-actions .btn-enquire,
+body:has(.ef-christmas-home) .mobile-menu .btn-enquire {
+  background: #8e2935;
+  border-color: #8e2935;
+  border-radius: 1px;
+}
+
+body:has(.ef-christmas-home) .mobile-menu {
+  background: #111310;
+}
+
+body:has(.ef-christmas-home) .mobile-menu a {
+  border-color: rgba(242, 238, 229, 0.12);
+}
+
+body:has(.ef-christmas-home) .ef-footer {
+  --ef-accent: #d1bb8b;
+  --ef-accent-dark: #8e2935;
+  --ef-navy: #111310;
+  background: rgba(13, 21, 17, 0.84);
+  color: #f2eee5;
+  font-family: "DM Sans", sans-serif;
+  border-top: 1px solid rgba(209, 187, 139, 0.2);
+}
+
+body:has(.ef-christmas-home) .ef-footer-about p,
+body:has(.ef-christmas-home) .ef-footer-contact p,
+body:has(.ef-christmas-home) .ef-footer-sub p,
+body:has(.ef-christmas-home) .ef-footer-bottom {
+  color: #bdbab0;
+}
+
+body:has(.ef-christmas-home) .ef-footer h6 {
+  color: #d1bb8b;
+  font-family: "Barlow Condensed", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+body:has(.ef-christmas-home) .ef-footer-contact svg {
+  color: #d1bb8b;
+}
+
+body:has(.ef-christmas-home) .ef-footer a:hover,
+body:has(.ef-christmas-home) .ef-footer button:hover {
+  color: #e2c891;
+}
+
+body:has(.ef-christmas-home) .ef-contact-now {
+  background: #8e2935;
+}
+
+body:has(.ef-christmas-home) .fc-main {
+  background: #8e2935;
+  color: #fffaf3;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.38), 0 0 0 0 rgba(142, 41, 53, 0.38);
+}
+
+body:has(.ef-christmas-home) .fc-option.call i {
+  background: #8e2935;
+}
+
+body:has(.ef-christmas-home) .ef-icon-bar {
+  display: none;
+}
+
+.ef.ef-christmas-home {
+  position: relative;
+  isolation: isolate;
+  --ef-accent: #9b3540;
+  --ef-accent-dark: #76212b;
+  --ef-navy: #0d1511;
+  --ef-ink: #17211b;
+  --ef-text: #d0d5ce;
+  --season-bg: #0d1511;
+  --season-raised: #17211b;
+  --season-ivory: #0d1511;
+  --season-white: #0d1511;
+  --season-text: #f2eee5;
+  --season-muted: #c3bfb7;
+  --season-green: #214438;
+  --season-button: #8e2935;
+  --season-gold: #d1bb8b;
+  --season-line: rgba(242, 238, 229, 0.15);
+  color: var(--season-text);
+  font-family: "DM Sans", sans-serif;
+  background: transparent;
+}
+
+.ef-christmas-home > section {
+  position: relative;
+  z-index: 1;
+}
+
+.ef-christmas-home :is(h1, h2, h3, h4, h5, h6) {
+  font-family: "Barlow Condensed", Impact, sans-serif;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.ef-christmas-home :is(button, a, input, select, textarea):focus-visible {
+  outline: 2px solid var(--season-gold);
+  outline-offset: 4px;
+}
+
+.ef-christmas-home ::selection {
+  color: #111310;
+  background: #d1bb8b;
+}
+
+.ef-christmas-home .ef-container {
+  max-width: 1320px;
+  padding-inline: clamp(22px, 5.4vw, 88px);
+}
+
+/* The gift reveal pins briefly, then releases into the gym scene. */
+.ef-season-story {
+  position: relative;
+  min-height: 175svh;
+  background: transparent;
+}
+
+.ef-season-stage {
+  position: sticky;
+  top: 84px;
+  height: calc(100svh - 84px);
+  min-height: 610px;
+  overflow: hidden;
+  isolation: isolate;
+  background: transparent;
+}
+
+.ef-season-visual,
+.ef-season-shade,
+.ef-season-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ef-season-visual {
+  z-index: 0;
+  overflow: hidden;
+  transform-origin: center;
+}
+
+.ef-season-frame-picture {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.ef-season-frame {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 58% center;
+}
+
+.ef-season-shade {
+  z-index: 1;
+  background:
+    linear-gradient(90deg, rgba(12, 17, 14, 0.7) 0%, rgba(12, 17, 14, 0.48) 29%, rgba(12, 17, 14, 0.12) 58%, transparent 82%),
+    linear-gradient(0deg, rgba(12, 14, 12, 0.45), transparent 35%, rgba(12, 14, 12, 0.14));
+}
+
+.ef-season-grain {
+  z-index: 2;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+}
+
+.ef-season-glow {
+  position: absolute;
+  z-index: 2;
+  top: 44%;
+  left: 68%;
+  width: clamp(280px, 34vw, 600px);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  pointer-events: none;
+  background: radial-gradient(ellipse, rgba(255, 236, 172, 0.9) 0%, rgba(255, 171, 52, 0.58) 24%, rgba(255, 129, 26, 0.22) 48%, transparent 72%);
+  filter: blur(16px);
+  mix-blend-mode: screen;
+}
+
+.ef-season-layout {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  width: min(100%, 1500px);
+  height: 100%;
+  margin-inline: auto;
+  padding: 24px clamp(30px, 7.4vw, 124px) 62px;
+}
+
+.ef-season-copy {
+  position: relative;
+  z-index: 3;
+  max-width: 610px;
+  padding-top: 12px;
+}
+
+.ef-season-copy h1 {
+  max-width: 640px;
+  color: #fffdf8;
+  font-size: clamp(76px, 9.2vw, 144px);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 0.79;
+  text-transform: uppercase;
+}
+
+.ef-season-copy h1 em,
+.ef-branches-heading h2 em {
+  color: var(--season-gold);
+  font-style: italic;
+  font-weight: 700;
+}
+
+.ef-season-intro {
+  max-width: 430px;
+  margin-top: 28px;
+  color: #ddd9d0;
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.ef-season-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-top: 30px;
+}
+
+.ef-season-primary,
+.ef-season-secondary {
+  display: inline-flex;
+  min-height: 52px;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  font-family: "DM Sans", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.015em;
+  transition: color 180ms ease, background 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.ef-season-primary {
+  padding: 0 22px;
+  border: 1px solid #9b3540;
+  border-radius: 1px;
+  background: #9b3540;
+  color: #fffaf3;
+}
+
+.ef-season-primary:hover {
+  transform: translateY(-2px);
+  border-color: var(--season-gold);
+  background: #9b3540;
+  box-shadow: 0 8px 24px rgba(209, 187, 139, 0.18);
+}
+
+.ef-season-secondary {
+  min-height: 44px;
+  border-bottom: 1px solid rgba(209, 187, 139, 0.44);
+  color: #e3dece;
+}
+
+.ef-season-secondary:hover {
+  color: var(--season-gold);
+  border-color: var(--season-gold);
+}
+
+.ef-season-secondary span {
+  color: var(--season-gold);
+  font-size: 16px;
+}
+
+.ef-season-footnote {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  margin-top: 48px;
+  color: #9f9e94;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+}
+
+.ef-season-footnote span + span::before {
+  content: "";
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  margin: 0 12px 2px 0;
+  border-radius: 50%;
+  background: var(--season-gold);
+}
+
+.ef-season-scroll {
+  position: absolute;
+  z-index: 4;
+  bottom: 25px;
+  left: clamp(30px, 7.4vw, 124px);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #b4b0a7;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.ef-season-scroll i {
+  width: 35px;
+  height: 1px;
+  background: var(--season-gold);
+}
+
+.ef-season-progress {
+  position: absolute;
+  z-index: 5;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  transform-origin: left;
+  background: var(--season-gold);
+}
+
+.ef-season-endnote {
+  position: absolute;
+  z-index: 3;
+  right: clamp(30px, 7.4vw, 124px);
+  bottom: 25px;
+  display: flex;
+  gap: 22px;
+  color: #a6a69b;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ef-season-endnote span + span {
+  color: var(--season-gold);
+}
+
+/* The two locations are the first stop after the campaign story. */
+.ef-season-branches {
+  position: relative;
+  z-index: 2;
+  margin-top: calc(-1 * (clamp(86px, 10vw, 148px) + 122px));
+  padding: clamp(86px, 10vw, 148px) 0 clamp(90px, 10vw, 144px);
+  color: var(--season-text);
+  background: transparent;
+}
+
+.ef-branches-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 36px;
+  margin-bottom: 48px;
+}
+
+.ef-branches-heading h2 {
+  font-size: clamp(48px, 6vw, 82px);
+  font-weight: 650;
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+
+.ef-branches-heading h2 em {
+  color: var(--season-gold);
+}
+
+.ef-branches-heading > p {
+  max-width: 360px;
+  padding-bottom: 6px;
+  color: #c1c8c1;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.ef-branch-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.ef-branch-card {
+  position: relative;
+  display: block;
+  min-height: clamp(300px, 37vw, 510px);
+  overflow: hidden;
+  color: #fff;
+  background: #1b1c18;
+  isolation: isolate;
+}
+
+.ef-branch-card::after {
+  position: absolute;
+  z-index: 0;
+  inset: 25% 0 0;
+  background: linear-gradient(0deg, rgba(12, 14, 12, 0.9), transparent);
+  content: "";
+}
+
+.ef-branch-card img {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.72);
+  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1), filter 500ms ease;
+}
+
+.ef-branch-card:hover img {
+  transform: scale(1.045);
+  filter: saturate(0.9);
+}
+
+.ef-branch-index {
+  position: absolute;
+  z-index: 1;
+  top: 22px;
+  left: 24px;
+  color: #e1c98f;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.ef-branch-card-copy {
+  position: absolute;
+  z-index: 1;
+  right: 80px;
+  bottom: 27px;
+  left: 26px;
+  display: grid;
+  gap: 7px;
+}
+
+.ef-branch-card-copy strong {
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: clamp(30px, 3.5vw, 50px);
+  font-weight: 650;
+  line-height: 0.98;
+  text-transform: uppercase;
+}
+
+.ef-branch-card-copy span {
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 12px;
+}
+
+.ef-branch-arrow {
+  position: absolute;
+  z-index: 2;
+  right: 22px;
+  bottom: 26px;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 50%;
+  transition: transform 200ms ease, background 200ms ease, border-color 200ms ease;
+}
+
+.ef-branch-card:hover .ef-branch-arrow {
+  transform: translateX(3px);
+  border-color: #d1bb8b;
+  background: #214438;
+  color: #f2eee5;
+}
+
+/* Feature tiles */
+.ef-christmas-home .ef-features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  padding: 0 clamp(22px, 5.4vw, 88px);
+  background: transparent;
+}
+
+.ef-christmas-home .ef-feature {
+  position: relative;
+  min-height: 310px;
+  overflow: hidden;
+  color: #f2eee5;
+  background: rgba(13, 21, 17, 0.28);
+  isolation: isolate;
+}
+
+.ef-christmas-home .ef-feature.accent {
+  background: rgba(13, 21, 17, 0.28);
+}
+
+.ef-christmas-home .ef-feature-bg {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  background-position: center;
+  background-size: cover;
+  filter: saturate(0.82);
+  opacity: 0.74;
+  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ef-christmas-home .ef-feature:hover .ef-feature-bg {
+  transform: scale(1.04);
+  filter: saturate(1) brightness(1.08);
+}
+
+.ef-christmas-home .ef-feature:is(.accent, .dark)::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(9, 16, 12, 0.86), rgba(9, 16, 12, 0.06) 72%);
+  content: "";
+}
+
+.ef-christmas-home .ef-feature:hover {
+  box-shadow: inset 0 0 0 1px rgba(209, 187, 139, 0.72);
+}
+
+.ef-christmas-home .ef-feature-body {
+  display: flex;
+  min-height: 310px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: end;
+  padding: clamp(24px, 3.3vw, 46px);
+}
+
+.ef-christmas-home .ef-feature-icon {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 23px;
+  place-items: center;
+  color: #d1bb8b;
+  border: 1px solid rgba(209, 187, 139, 0.5);
+}
+
+.ef-christmas-home .ef-feature-icon svg {
+  width: 19px;
+  height: 19px;
+}
+
+.ef-christmas-home .ef-feature h4 {
+  margin-bottom: 8px;
+  font-size: 30px;
+  font-weight: 650;
+  text-transform: uppercase;
+}
+
+.ef-christmas-home .ef-feature p {
+  max-width: 340px;
+  color: #c5c2b9;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+/* Homepage content stays on the same dark canvas as the campaign scene. */
+.ef-christmas-home .ef-section {
+  padding: clamp(82px, 10vw, 142px) 0;
+}
+
+.ef-christmas-home .ef-white {
+  color: var(--season-text);
+  background: transparent;
+}
+
+.ef-christmas-home .ef-title {
+  margin-bottom: clamp(38px, 5vw, 62px);
+}
+
+.ef-christmas-home .ef-title h4 {
+  color: var(--season-gold);
+  font-family: "DM Sans", sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.ef-christmas-home .ef-title h2 {
+  color: var(--season-text);
+  font-size: clamp(46px, 6vw, 78px);
+  font-weight: 650;
+  line-height: 0.95;
+}
+
+.ef-christmas-home .ef-title.light h2 {
+  color: #f2eee5;
+}
+
+.ef-christmas-home .ef-divider {
+  width: 54px;
+  height: 7px;
+  fill: #668271;
+}
+
+.ef-christmas-home .ef-title.light .ef-divider {
+  fill: #d1bb8b;
+}
+
+.ef-christmas-home .ef-about {
+  grid-template-columns: 0.83fr 1.17fr;
+  gap: clamp(32px, 7vw, 100px);
+  align-items: center;
+}
+
+.ef-christmas-home .ef-about-text {
+  gap: 22px;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.ef-christmas-home .ef-about-text strong {
+  color: #f2eee5;
+}
+
+.ef-christmas-home .ef-about-img {
+  aspect-ratio: 1.36;
+  overflow: hidden;
+}
+
+.ef-christmas-home .ef-about-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.78);
+}
+
+.ef-christmas-home .ef-grad-btn {
+  min-height: 48px;
+  justify-self: start;
+  padding: 13px 22px;
+  border-radius: 1px;
+  background: #8e2935;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.ef-christmas-home .ef-why {
+  grid-template-columns: 0.92fr 1.08fr;
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding-inline: clamp(22px, 5.4vw, 88px);
+  box-sizing: border-box;
+  gap: clamp(32px, 5vw, 72px);
+  background: transparent;
+}
+
+.ef-christmas-home .ef-why-img {
+  filter: saturate(0.52);
+}
+
+.ef-christmas-home .ef-why-panel {
+  color: #f2eee5;
+  background: transparent;
+}
+
+.ef-christmas-home .ef-why-inner > div:first-child h2 {
+  margin-bottom: 18px;
+  font-size: clamp(44px, 5.6vw, 70px);
+  font-weight: 650;
+  line-height: 0.94;
+  text-transform: uppercase;
+}
+
+.ef-christmas-home .ef-why-lede {
+  max-width: 560px;
+  color: #d0cec5;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.ef-christmas-home .ef-work {
+  gap: 18px;
+  padding-block: 20px;
+  border-color: rgba(242, 238, 229, 0.15);
+}
+
+.ef-christmas-home .ef-work-icon {
+  color: #d1bb8b;
+}
+
+.ef-christmas-home .ef-work h4 {
+  color: #f2eee5;
+  font-size: 21px;
+  font-weight: 620;
+}
+
+.ef-christmas-home .ef-work p {
+  color: #bcbab0;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.ef-christmas-home .ef-gallery {
+  background-color: transparent;
+  background-image: none;
+}
+
+.ef-christmas-home .ef-gallery::before {
+  display: none;
+}
+
+.ef-christmas-home .ef-gallery .ef-container {
+  position: relative;
+}
+
+.ef-christmas-home .ef-gallery .ef-title h4,
+.ef-christmas-home .ef-gallery .ef-title-p {
+  color: #e2d7ba;
+}
+
+.ef-christmas-home .ef-gallery-item {
+  border: 1px solid rgba(242, 238, 229, 0.18);
+}
+
+.ef-christmas-home .ef-gallery-plus {
+  color: #f2eee5;
+  background: rgba(30, 72, 55, 0.92);
+}
+
+.ef-christmas-home .ef-gallery-item:hover .ef-gallery-plus {
+  color: #111310;
+  background: #d1bb8b;
+}
+
+.ef-christmas-home .ef-counts {
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding-inline: clamp(22px, 5.4vw, 88px);
+  box-sizing: border-box;
+  color: #f2eee5;
+  background: transparent;
+}
+
+.ef-christmas-home .ef-count {
+  background: rgba(13, 21, 17, 0.78);
+}
+
+.ef-christmas-home .ef-count-img img {
+  filter: saturate(0.9);
+  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1), filter 400ms ease;
+}
+
+.ef-christmas-home .ef-count h3 {
+  color: #d1bb8b;
+}
+
+.ef-christmas-home .ef-count h4 {
+  color: #f2eee5;
+}
+
+.ef-christmas-home .ef-count-pair:hover .ef-count-img img {
+  transform: scale(1.055);
+  filter: saturate(1.08) brightness(1.06);
+}
+
+.ef-christmas-home .ef-count-pair:hover .ef-count {
+  background: rgba(23, 33, 27, 0.92);
+}
+
+.ef-christmas-home .ef-reviews {
+  color: #f2eee5;
+  background: transparent;
+}
+
+.ef-christmas-home .ef-reviews .ef-title h2 {
+  color: #f2eee5;
+}
+
+.ef-christmas-home .ef-reviews .ef-title-p {
+  color: #bab8ae;
+}
+
+.ef-christmas-home .ef-testi {
+  color: #f2eee5;
+  border-color: rgba(209, 187, 139, 0.32);
+  background: rgba(13, 21, 17, 0.82);
+}
+
+.ef-christmas-home .ef-quote,
+.ef-christmas-home .ef-testi-pos,
+.ef-christmas-home .ef-testi-desc p {
+  color: #c6c3b9;
+}
+
+.ef-christmas-home .ef-testi-img {
+  color: #f2eee5;
+  background: #214438;
+}
+
+.ef-christmas-home .ef-stars {
+  color: #d1bb8b;
+}
+
+.ef-christmas-home .ef-blogs {
+  color: #f2eee5;
+}
+
+.ef-christmas-home .ef-blogs .ef-title h2 {
+  color: #f2eee5;
+}
+
+.ef-christmas-home .ef-blog-title a {
+  color: #f2eee5;
+}
+
+.ef-christmas-home .ef-blog:hover .ef-blog-title a,
+.ef-christmas-home .ef-blog-title a:hover {
+  color: #d1bb8b;
+}
+
+.ef-christmas-home .ef-blog-btn a {
+  color: #fffaf3;
+  background: #8e2935;
+}
+
+.ef-christmas-home .ef-blog-btn a:hover {
+  color: #fffaf3;
+  background: #8e2935;
+  box-shadow: 0 8px 22px rgba(209, 187, 139, 0.2);
+  transform: translateY(-2px);
+}
+
+.ef-christmas-home .ef-blog-dsc {
+  color: #c1c8c1;
+}
+
+.ef-christmas-home .lightbox {
+  background: rgba(13, 15, 12, 0.96);
+}
+
+.ef-christmas-home .lb-btn {
+  border-color: rgba(209, 187, 139, 0.35);
+  background: rgba(25, 29, 23, 0.9);
+}
+
+.ef-christmas-home .lb-btn:hover {
+  border-color: #d1bb8b;
+  background: #8e2935;
+  box-shadow: 0 0 0 2px rgba(209, 187, 139, 0.22);
+}
+
+@media (max-width: 1000px) {
+  .ef-season-layout {
+    padding-inline: clamp(28px, 5vw, 56px);
+  }
+  .ef-season-copy h1 {
+    font-size: clamp(72px, 10vw, 112px);
+  }
+  .ef-season-scroll {
+    left: clamp(28px, 5vw, 56px);
+  }
+  .ef-season-endnote {
+    right: clamp(28px, 5vw, 56px);
+  }
+}
+
+@media (max-width: 760px) {
+  body:has(.ef-christmas-home) {
+    background-image: none;
+    background-position: center;
+  }
+  body:has(.ef-christmas-home)::before {
+    inset-block-start: 72px;
+    background-image: linear-gradient(rgba(9, 16, 12, 0.62), rgba(9, 16, 12, 0.8)), url("/christmas/scene-mobile-06-v2.jpg");
+    background-position: center;
+  }
+  .ef-season-story {
+    min-height: 175svh;
+  }
+  .ef-season-stage {
+    top: 72px;
+    height: calc(100svh - 72px);
+    min-height: 640px;
+  }
+  .ef-season-frame {
+    object-position: center;
+  }
+  .ef-season-glow {
+    top: 64%;
+    left: 50%;
+    width: min(82vw, 420px);
+  }
+  .ef-season-shade {
+    background: linear-gradient(180deg, #111310 0%, rgba(17, 19, 16, 0.96) 42%, rgba(17, 19, 16, 0.7) 55%, rgba(17, 19, 16, 0.12) 74%, rgba(17, 19, 16, 0.38) 100%);
+  }
+  .ef-season-layout {
+    display: flex;
+    min-height: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding: 32px 26px 86px;
+  }
+  .ef-season-copy {
+    padding-top: 22px;
+  }
+  .ef-season-copy h1 {
+    max-width: 500px;
+    font-size: clamp(66px, 15.7vw, 112px);
+    line-height: 0.81;
+  }
+  .ef-season-intro {
+    max-width: 430px;
+    margin-top: 19px;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  .ef-season-actions {
+    gap: 16px;
+    margin-top: 22px;
+  }
+  .ef-season-primary,
+  .ef-season-secondary {
+    min-height: 46px;
+    font-size: 11px;
+  }
+  .ef-season-primary {
+    padding-inline: 16px;
+  }
+  .ef-season-footnote {
+    margin-top: 20px;
+    font-size: 9px;
+  }
+  .ef-season-copy {
+    z-index: 3;
+  }
+  .ef-season-scroll {
+    bottom: 20px;
+    left: 26px;
+    font-size: 8px;
+  }
+  .ef-season-endnote {
+    display: none;
+  }
+  .ef-season-branches {
+    padding-block: 76px 82px;
+  }
+  .ef-branches-heading {
+    display: block;
+    margin-bottom: 28px;
+  }
+  .ef-branches-heading > p {
+    max-width: 72%;
+    margin-top: 18px;
+    font-size: 13px;
+  }
+  .ef-branches-heading h2 {
+    font-size: clamp(42px, 10vw, 60px);
+  }
+  .ef-branch-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .ef-branch-card {
+    min-height: 345px;
+  }
+  .ef-christmas-home .ef-features {
+    grid-template-columns: 1fr;
+    gap: 1px;
+    padding-inline: 0;
+  }
+  .ef-christmas-home .ef-feature,
+  .ef-christmas-home .ef-feature-body {
+    min-height: 250px;
+  }
+  .ef-christmas-home .ef-feature-body {
+    padding: 28px 26px;
+  }
+  .ef-christmas-home .ef-section {
+    padding-block: 74px;
+  }
+  .ef-christmas-home .ef-about {
+    grid-template-columns: 1fr;
+    gap: 34px;
+  }
+  .ef-christmas-home .ef-about-img {
+    aspect-ratio: 1.08;
+  }
+  .ef-christmas-home .ef-why {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .ef-christmas-home .ef-why-img {
+    min-height: 310px;
+  }
+  .ef-christmas-home .ef-why-panel {
+    padding: 58px 26px 66px;
+  }
+}
+
+@media (max-width: 430px) {
+  .ef-season-stage {
+    min-height: 675px;
+  }
+  .ef-season-layout {
+    padding-inline: 21px;
+  }
+  .ef-season-copy h1 {
+    font-size: clamp(62px, 15.4vw, 76px);
+  }
+  .ef-season-footnote {
+    display: grid;
+    gap: 6px;
+  }
+  .ef-season-footnote span + span::before {
+    display: none;
+  }
+  .ef-season-secondary {
+    gap: 8px;
+  }
+  .ef-season-endnote {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ef-christmas-home *,
+  .ef-christmas-home *::before,
+  .ef-christmas-home *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .ef-season-story {
+    min-height: 100svh;
+  }
+  .ef-season-stage.reduced-motion .ef-season-frame {
+    opacity: 0 !important;
+  }
+  .ef-season-stage.reduced-motion .ef-season-frame:last-child {
+    opacity: 1 !important;
+  }
+  .ef-season-stage.reduced-motion .ef-season-glow {
+    display: none;
+  }
+  .ef-season-stage.reduced-motion .ef-season-copy {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
