@@ -34,7 +34,7 @@ export default function Membership() {
           </div>
           <div className="svc-grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))" }}>
             {services.map((s) => (
-              <Link to={`/services/${s.slug}`} className="svc-tile" key={s.slug}>
+              <Link to={`/services/${s.slug}`} className="svc-tile winter-frost" key={s.slug}>
                 <img src={s.image} alt="" loading="lazy" />
                 <div>
                   <h4>{s.name}</h4>

@@ -18,7 +18,7 @@ export default function PageIntro({
 }) {
   return (
     <section className="page-intro">
-      <div className="bg">
+      <div className="bg winter-frost">
         <img src={image} alt="" />
       </div>
       <div className="wrap">

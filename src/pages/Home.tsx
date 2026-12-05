@@ -132,7 +132,7 @@ export default function Home() {
       {/* ---------- CHRISTMAS CAMPAIGN ---------- */}
       <section className="ef-season-story" ref={storyRef}>
         <div className={`ef-season-stage ${reducedMotion ? "reduced-motion" : ""}`}>
-          <motion.div className="ef-season-visual" style={{ scale: sceneScale }}>
+          <motion.div className="ef-season-visual winter-frost" style={{ scale: sceneScale }}>
             {sceneFrames.map((source, index) => <SceneFrame key={source} source={source} mobileSource={mobileSceneFrames[index]} index={index} progress={sceneProgress} />)}
           </motion.div>
           <motion.div className="ef-season-shade" />
@@ -164,7 +164,7 @@ export default function Home() {
           </div>
           <div className="ef-branch-grid">
             {branchRows.map(({ b, img }) => (
-              <Link to={`/branches/${b.slug}`} className="ef-branch-card" key={b.slug}>
+              <Link to={`/branches/${b.slug}`} className="ef-branch-card winter-frost" key={b.slug}>
                 <img src={img} alt={`${b.name} branch`} />
                 <span className="ef-branch-index">{b.short}</span>
                 <span className="ef-branch-card-copy"><strong>{b.navLabel}</strong><span>{b.area}</span></span>
@@ -178,7 +178,7 @@ export default function Home() {
       {/* ---------- FEATURE TILES ---------- */}
       <section className="ef-features">
         {features.map((f, i) => (
-          <Reveal key={f.t} delay={i * 0.1} y={30} className={`ef-feature ${f.tone}`}>
+          <Reveal key={f.t} delay={i * 0.1} y={30} className={`ef-feature winter-frost ${f.tone}`}>
             <div className="ef-feature-bg" style={{ backgroundImage: `url(${f.bg})` }} />
             <div className="ef-feature-body">
               <span className="ef-feature-icon">{f.icon}</span>
@@ -209,7 +209,7 @@ export default function Home() {
                 Read More
               </Link>
             </Reveal>
-            <Reveal delay={0.15} className="ef-about-img">
+            <Reveal delay={0.15} className="ef-about-img winter-frost">
               <img src={real.kslGroupClass} alt="Group class at Evolution Fitness" loading="lazy" />
             </Reveal>
           </div>
@@ -218,7 +218,7 @@ export default function Home() {
 
       {/* ---------- WHY CHOOSE US ---------- */}
       <section className="ef-why">
-        <div className="ef-why-img" style={{ backgroundImage: "url('/classic/Personal%20Trainer%20Coaching%20a%20Dumbbell%20Curl.png')" }} />
+        <div className="ef-why-img winter-frost" style={{ backgroundImage: "url('/classic/Personal%20Trainer%20Coaching%20a%20Dumbbell%20Curl.png')" }} />
         <div className="ef-why-panel">
           <div className="ef-why-inner">
             <Reveal>
@@ -249,7 +249,7 @@ export default function Home() {
           <Title title="Our Gallery View" light />
           <Carousel autoplay={5000}>
             {gallery.map((g, i) => (
-              <button className="ef-gallery-item" key={g.src} onClick={() => setLb(i)} aria-label={`Open photo: ${g.caption}`}>
+              <button className="ef-gallery-item winter-frost" key={g.src} onClick={() => setLb(i)} aria-label={`Open photo: ${g.caption}`}>
                 <img src={g.src} alt={g.caption} loading="lazy" />
                 <span className="ef-gallery-plus">
                   <IconPlusCircle />
@@ -276,7 +276,7 @@ export default function Home() {
                 </h4>
               </div>
             </div>
-            <div className="ef-count-img">
+            <div className="ef-count-img winter-frost">
               <img src={`/classic/counter-${i + 1}.jpg`} alt="" loading="lazy" />
             </div>
           </div>
@@ -321,7 +321,7 @@ export default function Home() {
               const d = fmtDate(p.date);
               return (
                 <article className="ef-blog" key={p.slug}>
-                  <Link to={`/blog/${p.slug}`} className="ef-blog-img">
+                  <Link to={`/blog/${p.slug}`} className="ef-blog-img winter-frost">
                     <img src={p.image} alt="" loading="lazy" />
                   </Link>
                   <div className="ef-blog-meta">
@@ -353,7 +353,7 @@ export default function Home() {
         {lb !== null && (
           <motion.div className="lightbox" role="dialog" aria-modal="true" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setLb(null)}>
             <motion.figure key={lb} initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.3, ease }} onClick={(e) => e.stopPropagation()}>
-              <img src={gallery[lb].src} alt={gallery[lb].caption} />
+              <div className="lightbox-photo winter-frost"><img src={gallery[lb].src} alt={gallery[lb].caption} /></div>
               <figcaption>{gallery[lb].caption}</figcaption>
             </motion.figure>
             <button

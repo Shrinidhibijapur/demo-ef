@@ -24,7 +24,7 @@ export function BlogIndex() {
         <div className="wrap" style={{ display: "grid", gap: 48 }}>
           <Reveal>
             <Link to={`/blog/${lead.slug}`} className="post-lead">
-              <div className="post-img">
+              <div className="post-img winter-frost">
                 <img src={lead.image} alt="" />
               </div>
               <div style={{ display: "grid", gap: 16, alignContent: "center" }}>
@@ -43,7 +43,7 @@ export function BlogIndex() {
             {rest.map((p, i) => (
               <Reveal key={p.slug} delay={i * 0.07}>
                 <Link to={`/blog/${p.slug}`} className="post-card">
-                  <div className="post-img">
+                  <div className="post-img winter-frost">
                     <img src={p.image} alt="" loading="lazy" />
                   </div>
                   <span className="mono" style={{ color: "var(--accent)" }}>
@@ -88,7 +88,7 @@ export function BlogPost() {
       </section>
       <div className="wrap">
         <Reveal>
-          <div className="post-hero">
+          <div className="post-hero winter-frost">
             <img src={post.image} alt="" />
           </div>
         </Reveal>

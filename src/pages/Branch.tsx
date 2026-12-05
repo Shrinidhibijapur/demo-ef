@@ -39,7 +39,7 @@ export default function BranchPage() {
   return (
     <>
       <section className="page-hero" ref={hero}>
-        <motion.div className="bg" style={{ y }}>
+        <motion.div className="bg winter-frost" style={{ y }}>
           <img src={branch.image} alt={`${branch.name} training floor`} />
         </motion.div>
         <div className="wrap page-hero-inner">
@@ -104,7 +104,7 @@ export default function BranchPage() {
                 ))}
               </div>
             </div>
-            <div className="mosaic">
+            <div className="mosaic winter-frost">
               {branch.gallery.slice(0, 3).map((g) => (
                 <img key={g} src={g} alt="" loading="lazy" />
               ))}
@@ -123,7 +123,7 @@ export default function BranchPage() {
           <h3 className="h-md">What's on here</h3>
           <div className="panel-body svc-grid" style={{ alignContent: "start" }}>
             {svc.map((s) => (
-              <Link to={`/services/${s.slug}`} className="svc-tile" key={s.slug}>
+              <Link to={`/services/${s.slug}`} className="svc-tile winter-frost" key={s.slug}>
                 <img src={s.image} alt="" loading="lazy" />
                 <div>
                   <h4>{s.name}</h4>
@@ -190,7 +190,7 @@ export default function BranchPage() {
           <h3 className="h-md">Your coaches</h3>
           <div className="panel-body trainer-row">
             {branch.trainers.map((t) => (
-              <div className="trainer" key={t.name}>
+              <div className="trainer winter-frost" key={t.name}>
                 <img src={t.image} alt="" loading="lazy" />
                 <span className="mono">{t.role}</span>
                 <h4>{t.name}</h4>
@@ -238,7 +238,7 @@ export default function BranchPage() {
           <span className="eyebrow">Other branches</span>
           <div className="other-branches">
             {others.map((b) => (
-              <Link to={`/branches/${b.slug}`} className="ob-card" key={b.slug}>
+              <Link to={`/branches/${b.slug}`} className="ob-card winter-frost" key={b.slug}>
                 <img src={b.image} alt="" loading="lazy" />
                 <span className="mono muted">{b.area}</span>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "end", gap: 16 }}>

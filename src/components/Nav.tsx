@@ -4,6 +4,7 @@ import { Link, NavLink, useLocation } from "react-router-dom";
 import { branches } from "../data/branches";
 import { socials } from "../data/site";
 import { openEnquiry } from "./Enquiry";
+import ChristmasLights from "./ChristmasLights";
 import { IconFacebook, IconInstagram, IconYouTube } from "./icons";
 import { Logo, ease } from "./ui";
 
@@ -109,6 +110,7 @@ export default function Nav() {
             <span />
           </button>
         </div>
+        <ChristmasLights className="christmas-lights-nav" />
       </header>
 
       <AnimatePresence>

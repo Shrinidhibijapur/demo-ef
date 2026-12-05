@@ -18,7 +18,7 @@ export default function ServicesPage() {
         <div className="wrap svc-cards">
           {services.map((s, i) => (
             <Reveal key={s.slug} delay={i * 0.06}>
-              <Link to={`/services/${s.slug}`} className="svc-card">
+              <Link to={`/services/${s.slug}`} className="svc-card winter-frost">
                 <div className="img">
                   <img src={s.image} alt="" loading="lazy" />
                 </div>
