@@ -15,7 +15,7 @@ function ParallaxImg({ src, tag }: { src: string; tag?: string }) {
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const y = useTransform(scrollYProgress, [0, 1], ["-10%", "0%"]);
   return (
-    <div className="feature-img" ref={ref}>
+    <div className="feature-img winter-frost" ref={ref}>
       <motion.img src={src} alt="" style={{ y }} loading="lazy" />
       {tag && <span className="img-tag mono">{tag}</span>}
     </div>
@@ -140,7 +140,7 @@ export default function ServicePage() {
   return (
     <>
       <section className="page-hero" ref={hero}>
-        <motion.div className="bg" style={{ y }}>
+        <motion.div className="bg winter-frost" style={{ y }}>
           <img src={s.image} alt={s.name} />
         </motion.div>
         <div className="wrap page-hero-inner">
@@ -255,7 +255,7 @@ export default function ServicePage() {
         <div className="wrap">
           <div className="gallery-strip">
             {s.gallery.map((g) => (
-              <Reveal key={g} y={60}>
+              <Reveal key={g} y={60} className="winter-frost">
                 <img src={g} alt="" loading="lazy" />
               </Reveal>
             ))}

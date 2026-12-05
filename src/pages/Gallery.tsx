@@ -53,7 +53,7 @@ export default function Gallery() {
                 <motion.button
                   layout
                   key={g.src}
-                  className="masonry-item"
+                  className="masonry-item winter-frost"
                   onClick={() => setOpen(i)}
                   initial={{ opacity: 0, scale: 0.96 }}
                   animate={{ opacity: 1, scale: 1 }}
@@ -82,7 +82,7 @@ export default function Gallery() {
                 transition={{ duration: 0.4, ease }}
                 onClick={(e) => e.stopPropagation()}
               >
-                <img src={list[open].src} alt={list[open].caption} />
+                <div className="lightbox-photo winter-frost"><img src={list[open].src} alt={list[open].caption} /></div>
                 <figcaption className="mono">
                   {String(open + 1).padStart(2, "0")} / {String(list.length).padStart(2, "0")} — {list[open].caption}
                 </figcaption>

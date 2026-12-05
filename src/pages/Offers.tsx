@@ -17,7 +17,7 @@ export default function Offers() {
       <section className="section" style={{ paddingTop: 40 }}>
         <div className="wrap offers">
           {offers.map((o, i) => (
-            <Reveal key={o.title} delay={i * 0.07} className="offer">
+            <Reveal key={o.title} delay={i * 0.07} className="offer winter-frost">
               <span className="offer-no">{String(i + 1).padStart(2, "0")}</span>
               <span className="eyebrow">{o.tag}</span>
               <h3>{o.title}</h3>

@@ -24,7 +24,7 @@ export default function About() {
       <section className="section" style={{ paddingTop: 40 }}>
         <div className="wrap feature-split">
           <Reveal>
-            <div className="feature-img">
+            <div className="feature-img winter-frost">
               <img src={real.kslGroupClass} alt="Group class at Evolution Fitness" />
             </div>
           </Reveal>
@@ -92,7 +92,7 @@ export default function About() {
           <div className="team-grid">
             {trainers.map((t, i) => (
               <Reveal key={t.name} delay={i * 0.05}>
-                <div className="trainer" style={{ minHeight: 380 }}>
+                <div className="trainer winter-frost" style={{ minHeight: 380 }}>
                   <img src={t.image} alt="" loading="lazy" />
                   <span className="mono">
                     {t.role} · {t.branch}
@@ -107,7 +107,7 @@ export default function About() {
           </div>
           <div className="other-branches">
             {branches.map((b) => (
-              <Link to={`/branches/${b.slug}`} className="ob-card" key={b.slug}>
+              <Link to={`/branches/${b.slug}`} className="ob-card winter-frost" key={b.slug}>
                 <img src={b.image} alt="" loading="lazy" />
                 <span className="mono muted">{b.area}</span>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "end", gap: 16 }}>

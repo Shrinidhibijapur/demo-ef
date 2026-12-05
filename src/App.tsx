@@ -15,6 +15,7 @@ import { BlogIndex, BlogPost } from "./pages/Blog";
 import Enquiry from "./components/Enquiry";
 import { PrivacyPolicy, Terms } from "./pages/Legal";
 import NotFound from "./pages/NotFound";
+import ChristmasEffects from "./components/ChristmasEffects";
 import "./christmas-home.css";
 
 function Page({ children }: { children: React.ReactNode }) {
@@ -51,6 +52,7 @@ export default function App() {
 
   return (
     <>
+      <ChristmasEffects />
       <Nav />
       <AnimatePresence mode="wait">
         <Routes location={location} key={location.pathname}>

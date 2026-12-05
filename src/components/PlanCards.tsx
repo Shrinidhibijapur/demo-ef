@@ -6,7 +6,7 @@ export default function PlanCards() {
   return (
     <div className="plans">
       {plans.map((p, i) => (
-        <Reveal key={p.name} delay={i * 0.06} className={`plan ${p.featured ? "featured" : ""}`}>
+        <Reveal key={p.name} delay={i * 0.06} className={`plan winter-frost ${p.featured ? "featured" : ""}`}>
           {p.featured && <span className="plan-badge mono">Most Popular</span>}
           <h3>{p.name} Plan</h3>
           <div className="plan-price">
