@@ -101,10 +101,10 @@ export default function Footer() {
         </div>
       </footer>
 
-      {/* fixed social bar on the right edge, like the original */}
+      {/* fixed social bar on the right edge, matched to the active theme */}
       <div className="ef-icon-bar" aria-label="Social links">
         {socialLinks.map((s) => (
-          <a key={s.label} href={s.href} target="_blank" rel="noreferrer" aria-label={s.label} style={{ background: s.color }}>
+          <a key={s.label} href={s.href} target="_blank" rel="noreferrer" aria-label={s.label}>
             {s.icon}
           </a>
         ))}
