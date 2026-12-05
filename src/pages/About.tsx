@@ -1,5 +1,4 @@
 import { Link } from "react-router-dom";
-import HScroll from "../components/HScroll";
 import PageIntro from "../components/PageIntro";
 import Reviews from "../components/Reviews";
 import { Arrow, CountUp, Reveal } from "../components/ui";
@@ -21,7 +20,7 @@ export default function About() {
         lede="Evolution Fitness is a coached gym in south Bengaluru, with branches in Kumaraswamy Layout and on Kanakapura Road. Strength, CrossFit, Muay Thai and programs for every age — run by coaches, not salespeople."
       />
 
-      <section className="section" style={{ paddingTop: 40 }}>
+      <section className="section" style={{ paddingTop: 32, paddingBottom: 40 }}>
         <div className="wrap feature-split">
           <Reveal>
             <div className="feature-img">
@@ -58,29 +57,29 @@ export default function About() {
         </div>
       </section>
 
-      <HScroll
-        head={() => (
-          <div className="hscroll-head">
-            <div style={{ display: "grid", gap: 16 }}>
+      <section className="section" style={{ paddingTop: 20, paddingBottom: 40 }}>
+        <div className="wrap">
+          <div className="section-head" style={{ marginBottom: 28 }}>
+            <div style={{ display: "grid", gap: 12 }}>
               <span className="eyebrow">What we stand for</span>
               <h2 className="h-lg">Our values</h2>
             </div>
-            <span className="mono muted swipe-hint">Swipe →</span>
           </div>
-        )}
-      >
-        {values.map((v, i) => (
-          <div className="pillar" key={v.t}>
-            <span className="mono">{String(i + 1).padStart(2, "0")}</span>
-            <h3>{v.t}</h3>
-            <p>{v.d}</p>
+          <div className="values-grid">
+            {values.map((v, i) => (
+              <div className="pillar" key={v.t}>
+                <span className="mono">{String(i + 1).padStart(2, "0")}</span>
+                <h3>{v.t}</h3>
+                <p>{v.d}</p>
+              </div>
+            ))}
           </div>
-        ))}
-      </HScroll>
+        </div>
+      </section>
 
       <Reviews />
 
-      <section className="section">
+      <section className="section" style={{ paddingTop: 48, paddingBottom: 48 }}>
         <div className="wrap" style={{ display: "grid", gap: 40 }}>
           <div className="section-head" style={{ marginBottom: 0 }}>
             <div style={{ display: "grid", gap: 16 }}>

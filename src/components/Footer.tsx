@@ -80,13 +80,8 @@ export default function Footer() {
               ))}
             </div>
             <div className="ef-footer-sub">
-              <h6>For Training Program</h6>
-              <p>
-                <button className="ef-contact-now" onClick={() => openEnquiry()}>
-                  Contact Now
-                </button>{" "}
-                Our team will get in touch with you
-              </p>
+              <h6>Our Location</h6>
+              <p>Visit our KS Layout flagship branch in Bengaluru.</p>
               <iframe
                 className="ef-footer-map"
                 title="Map of Evolution Fitness, KS Layout"

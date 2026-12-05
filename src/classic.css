@@ -186,19 +186,19 @@
 }
 
 .ef-pill {
-  border: 0;
-  border-radius: 1.25rem;
-  background: var(--ef-accent);
-  color: #fff;
+  border: 1.5px solid #e6b86a;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #c62828 0%, #8b0d14 100%);
+  color: #fffaf3;
   font-size: 13px;
   font-weight: 600;
-  padding: 8px 18px;
-  transition: background 0.25s, transform 0.25s;
+  padding: 9px 20px;
+  box-shadow: 0 0 14px rgba(230, 184, 106, 0.3), inset 0 1px 0 rgba(255, 240, 200, 0.28);
+  transition: filter 0.2s, transform 0.2s;
 }
 
 .ef-pill:hover {
-  background: #fff;
-  color: var(--ef-navy);
+  filter: brightness(1.06);
   transform: translateY(-1px);
 }
 
@@ -318,17 +318,19 @@
 .ef-grad-btn {
   display: inline-block;
   margin-top: 8px;
-  padding: 10px 30px;
-  border-radius: 4px;
-  color: #fff;
+  padding: 12px 28px;
+  border-radius: 10px;
+  color: #fffaf3;
   font-weight: 600;
   font-size: 15px;
-  background: linear-gradient(to right, #0c1725, var(--ef-accent));
-  transition: filter 0.25s, transform 0.25s;
+  background: linear-gradient(180deg, #c62828 0%, #8b0d14 100%);
+  border: 1.5px solid #e6b86a;
+  box-shadow: 0 0 16px rgba(230, 184, 106, 0.32), inset 0 1px 0 rgba(255, 240, 200, 0.3);
+  transition: filter 0.2s, transform 0.2s;
 }
 
 .ef-grad-btn:hover {
-  filter: brightness(1.12);
+  filter: brightness(1.06);
   transform: translateY(-1px);
 }
 
@@ -508,7 +510,7 @@
 
 @media (min-width: 992px) {
   .ef-counts {
-    grid-template-columns: repeat(6, 1fr);
+    grid-template-columns: repeat(3, 0.85fr 1.15fr);
   }
 }
 
@@ -524,7 +526,8 @@
 
 .ef-count-text {
   position: absolute;
-  right: 25px;
+  left: 52px;
+  right: 20px;
   bottom: 22px;
   text-align: left;
 }
@@ -532,25 +535,27 @@
 .ef-count h3 {
   position: relative;
   display: inline-block;
-  font-size: 30px;
+  font-size: 32px;
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.05;
   color: #fff;
-  margin: 0 0 3px;
+  margin: 0 0 6px;
 }
 
 .ef-count h3::after {
   content: "+";
   position: absolute;
-  right: -22px;
+  right: -20px;
   top: 0;
   font-weight: 300;
 }
 
 .ef-count h4 {
   color: #fff;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 700;
-  line-height: 24px;
+  line-height: 1.35;
   text-transform: uppercase;
   margin: 0;
 }
@@ -572,6 +577,10 @@
 }
 
 /* ---------- testimonials ---------- */
+.ef-reviews {
+  padding-bottom: 36px;
+}
+
 .ef-reviews .carousel-viewport {
   padding-top: 46px;
   padding-bottom: 16px;
@@ -754,18 +763,20 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 10px 30px;
-  border-radius: 30px;
-  color: #fff;
-  background: var(--ef-accent);
-  box-shadow: 0 0 6px #ccc;
+  padding: 11px 28px;
+  border-radius: 10px;
+  color: #fffaf3;
+  background: linear-gradient(180deg, #c62828 0%, #8b0d14 100%);
+  border: 1.5px solid #e6b86a;
+  box-shadow: 0 0 16px rgba(230, 184, 106, 0.32), inset 0 1px 0 rgba(255, 240, 200, 0.3);
   font-size: 14px;
   font-weight: 600;
-  transition: background 0.3s;
+  transition: filter 0.2s, transform 0.2s;
 }
 
 .ef-blog-btn a:hover {
-  background: var(--ef-ink);
+  filter: brightness(1.06);
+  transform: translateY(-1px);
 }
 
 /* ---------- carousel ---------- */
@@ -976,19 +987,21 @@
 }
 
 .ef-contact-now {
-  border: 0;
-  border-radius: 1.25rem;
-  background: var(--ef-accent);
-  color: #fff;
+  border: 1.5px solid #e6b86a;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #c62828 0%, #8b0d14 100%);
+  color: #fffaf3;
   font-weight: 600;
   font-size: 13px;
   padding: 6px 14px;
   margin-right: 4px;
+  box-shadow: 0 0 12px rgba(230, 184, 106, 0.26), inset 0 1px 0 rgba(255, 240, 200, 0.28);
+  transition: filter 0.2s, transform 0.2s;
 }
 
 .ef-contact-now:hover {
-  background: #fff;
-  color: var(--ef-navy);
+  filter: brightness(1.06);
+  transform: translateY(-1px);
 }
 
 .ef-footer-map {
