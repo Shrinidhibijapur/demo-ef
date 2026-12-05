@@ -421,7 +421,7 @@ main .section-head.center h2 { width: fit-content; max-width: 100%; margin-inlin
   width: 8px;
   height: 16px;
   transform: translateX(-50%);
-  animation: christmas-light-glow 5.2s ease-in-out infinite alternate;
+  animation: christmas-light-glow 3s ease-in-out infinite;
   pointer-events: auto;
 }
 
@@ -441,7 +441,7 @@ main .section-head.center h2 { width: fit-content; max-width: 100%; margin-inlin
   inset: 1px 0 0;
   border-radius: 48% 48% 52% 52% / 36% 36% 64% 64%;
   background: radial-gradient(ellipse at 34% 25%, rgba(255,255,255,.88), transparent 28%), linear-gradient(115deg, var(--bulb-light), var(--bulb) 52%, var(--bulb-shade));
-  box-shadow: 0 0 4px 1px var(--bulb);
+  box-shadow: 0 0 6px 1.5px var(--bulb);
   content: "";
   transition: filter 180ms ease, box-shadow 180ms ease;
 }
@@ -454,8 +454,19 @@ main .section-head.center h2 { width: fit-content; max-width: 100%; margin-inlin
 .christmas-light.cream { --bulb: #fff0cc; --bulb-light: #fffef4; --bulb-shade: #958563; }
 
 @keyframes christmas-light-glow {
-  from { opacity: .78; filter: brightness(.86) drop-shadow(0 0 1px var(--bulb)); }
-  to { opacity: 1; filter: brightness(1.18) drop-shadow(0 0 5px var(--bulb)); }
+  0%,
+  100% {
+    opacity: .6;
+    filter: brightness(.84) drop-shadow(0 0 2px var(--bulb));
+  }
+  12% {
+    opacity: 1;
+    filter: brightness(1.45) drop-shadow(0 0 10px var(--bulb)) drop-shadow(0 0 18px var(--bulb));
+  }
+  28% {
+    opacity: .68;
+    filter: brightness(.92) drop-shadow(0 0 3px var(--bulb));
+  }
 }
 
 .christmas-lights-nav { inset-inline: 0; bottom: -16px; }
