@@ -591,7 +591,7 @@ main .section-head.center h2 { width: fit-content; max-width: 100%; margin-inlin
   gap: 5px;
   padding: 10px 12px;
   font-family: var(--display);
-  font-size: 16px;
+  font-size: 19px;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.02em;
@@ -3712,7 +3712,7 @@ input[type="range"]::-moz-range-thumb {
 @media (min-width: 1180px) and (max-width: 1360px) {
   .nav-link {
     padding: 10px 8px;
-    font-size: 14.5px;
+    font-size: 15px;
   }
 
   .nav-actions {
