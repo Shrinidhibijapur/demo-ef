@@ -15,10 +15,11 @@ import { BlogIndex, BlogPost } from "./pages/Blog";
 import Enquiry from "./components/Enquiry";
 import { PrivacyPolicy, Terms } from "./pages/Legal";
 import NotFound from "./pages/NotFound";
+import "./christmas-home.css";
 
 function Page({ children }: { children: React.ReactNode }) {
   return (
-    <motion.main
+    <motion.main className="ef-christmas-home"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1, transition: { duration: 0.4 } }}
       exit={{ opacity: 0, transition: { duration: 0.15 } }}
