@@ -1,4 +1,4 @@
-import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion";
+import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll } from "framer-motion";
 import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { branches } from "../data/branches";
@@ -29,6 +29,7 @@ export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [drop, setDrop] = useState(false);
+  const reduceMotion = useReducedMotion();
   const { pathname } = useLocation();
   const homeActive = pathname === "/" || pathname.startsWith("/branches");
 
@@ -100,8 +101,14 @@ export default function Nav() {
                 <IconYouTube />
               </a>
             )}
-            <button className="btn-enquire" onClick={() => openEnquiry()}>
-              Enquire Now
+            <button className="btn-enquire nav-art" onClick={() => openEnquiry()}>
+              <motion.span
+                className="nav-art-image"
+                aria-hidden="true"
+                animate={reduceMotion ? undefined : { x: [0, 2, 0, -1, 0], y: [0, -2, 0, -2, 0] }}
+                transition={{ duration: 1.15, ease: "easeInOut", repeat: Infinity }}
+              />
+              <span className="nav-art-label">Enquire Now</span>
             </button>
           </div>
 
@@ -135,13 +142,19 @@ export default function Nav() {
               </Link>
             ))}
             <button
-              className="btn-enquire"
+              className="btn-enquire nav-art"
               onClick={() => {
                 setOpen(false);
                 openEnquiry();
               }}
             >
-              Enquire Now
+              <motion.span
+                className="nav-art-image"
+                aria-hidden="true"
+                animate={reduceMotion ? undefined : { x: [0, 2, 0, -1, 0], y: [0, -2, 0, -2, 0] }}
+                transition={{ duration: 1.15, ease: "easeInOut", repeat: Infinity }}
+              />
+              <span className="nav-art-label">Enquire Now</span>
             </button>
             <div className="socials" style={{ display: "flex", gap: 8, marginTop: 16 }}>
               {socials.facebook && (
