@@ -7,8 +7,8 @@ body:has(.ef-christmas-home) {
   --line: rgba(242, 238, 229, 0.13);
   --line-strong: rgba(242, 238, 229, 0.28);
   --text: #f2eee5;
-  --muted: #c3bfb7;
-  --dim: #9a9991;
+  --muted: #e5e1d8;
+  --dim: #c4bfb4;
   --accent: #9b3540;
   --accent-hover: #b5444f;
   --accent-soft: rgba(155, 53, 64, 0.18);
@@ -113,7 +113,8 @@ body:has(.ef-christmas-home) .ef-footer-about p,
 body:has(.ef-christmas-home) .ef-footer-contact p,
 body:has(.ef-christmas-home) .ef-footer-sub p,
 body:has(.ef-christmas-home) .ef-footer-bottom {
-  color: #bdbab0;
+  color: #e5e1d8;
+  font-weight: 500;
 }
 
 body:has(.ef-christmas-home) .ef-footer h6 {
@@ -171,11 +172,12 @@ body:has(.ef-christmas-home) .ef-icon-bar a:hover {
   --ef-accent-dark: #76212b;
   --ef-navy: #0d1511;
   --ef-ink: #17211b;
-  --ef-text: #d0d5ce;
+  --ef-text: #ebe7de;
   --season-bg: #0d1511;
   --season-raised: #17211b;
   --season-ivory: #0d1511;
   --season-white: #0d1511;
+  --season-text: #e5e1d8;
   --season-text: #f2eee5;
   --season-muted: #c3bfb7;
   --season-green: #214438;
@@ -325,8 +327,9 @@ body:has(.ef-christmas-home) .ef-icon-bar a:hover {
 .ef-season-intro {
   max-width: 430px;
   margin-top: 28px;
-  color: #ddd9d0;
-  font-size: 15px;
+  color: #f0ece3;
+  font-size: 15.5px;
+  font-weight: 500;
   line-height: 1.75;
 }
 
@@ -488,8 +491,9 @@ body:has(.ef-christmas-home) .ef-icon-bar a:hover {
 .ef-branches-heading > p {
   max-width: 360px;
   padding-bottom: 6px;
-  color: #c1c8c1;
-  font-size: 14px;
+  color: #e5e1d8;
+  font-size: 14.5px;
+  font-weight: 500;
   line-height: 1.7;
 }
 
@@ -671,8 +675,9 @@ body:has(.ef-christmas-home) .ef-icon-bar a:hover {
 
 .ef-christmas-home .ef-feature p {
   max-width: 340px;
-  color: #c5c2b9;
-  font-size: 13px;
+  color: #f0ece3;
+  font-size: 14.5px;
+  font-weight: 500;
   line-height: 1.65;
 }
 
@@ -898,7 +903,8 @@ body:has(.ef-christmas-home) .ef-icon-bar a:hover {
 }
 
 .ef-christmas-home .ef-reviews .ef-title-p {
-  color: #bab8ae;
+  color: #e5e1d8;
+  font-weight: 500;
 }
 
 .ef-christmas-home .ef-testi {
@@ -910,7 +916,8 @@ body:has(.ef-christmas-home) .ef-icon-bar a:hover {
 .ef-christmas-home .ef-quote,
 .ef-christmas-home .ef-testi-pos,
 .ef-christmas-home .ef-testi-desc p {
-  color: #c6c3b9;
+  color: #e8e4da;
+  font-weight: 500;
 }
 
 .ef-christmas-home .ef-testi h3 {
@@ -959,7 +966,8 @@ body:has(.ef-christmas-home) .ef-icon-bar a:hover {
 }
 
 .ef-christmas-home .ef-blog-dsc {
-  color: #c1c8c1;
+  color: #e5e1d8;
+  font-weight: 500;
 }
 
 .ef-christmas-home .lightbox {

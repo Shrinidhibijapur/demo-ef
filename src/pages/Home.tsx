@@ -146,12 +146,9 @@ export default function Home() {
                 <button className="ef-season-primary" onClick={() => openEnquiry()}>Talk to our team <Arrow size={17} /></button>
                 <a className="ef-season-secondary" href="#branches">Find your branch <span aria-hidden="true">↓</span></a>
               </div>
-              <div className="ef-season-footnote"><span>Two Bengaluru locations</span><span>Coached training, every day</span></div>
             </motion.div>
           </div>
-          <motion.div className="ef-season-scroll" style={{ opacity: storyChromeOpacity }}><span>Scroll to reveal the gym</span><i /></motion.div>
           <motion.div className="ef-season-progress" style={{ scaleX: scrollYProgress, opacity: storyChromeOpacity }} />
-          <motion.div className="ef-season-endnote" aria-hidden="true" style={{ opacity: storyChromeOpacity }}><span>Strength is a gift you build.</span><span>Keep it moving</span></motion.div>
         </div>
       </section>
 

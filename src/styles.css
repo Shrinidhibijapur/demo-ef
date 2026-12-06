@@ -9,8 +9,8 @@
   --line: rgba(242, 238, 229, 0.13);
   --line-strong: rgba(242, 238, 229, 0.28);
   --text: #f2eee5;
-  --muted: #c3bfb7;
-  --dim: #9a9991;
+  --muted: #e5e1d8;
+  --dim: #c4bfb4;
   --accent: #d1bb8b;
   --accent-hover: #e2c891;
   --accent-soft: rgba(209, 187, 139, 0.14);
@@ -43,6 +43,7 @@ body {
   color: var(--text);
   font-family: var(--body);
   font-size: 16px;
+  font-weight: 500;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
