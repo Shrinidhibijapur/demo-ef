@@ -48,21 +48,35 @@ const branchRows = [
   { b: branches[1], img: real.knrBuilding },
 ];
 
-const sceneFrames = ["scene-01.jpg", "scene-seq-04.jpg", "scene-seq-07.jpg", "scene-06-v2.jpg"].map((file) => `/christmas/${file}`);
-const mobileSceneFrames = ["scene-mobile-01.jpg", "scene-mobile-seq-04.jpg", "scene-mobile-seq-07.jpg", "scene-mobile-06-v2.jpg"].map((file) => `/christmas/${file}`);
-
-function SceneFrame({ source, mobileSource, index, progress }: { source: string; mobileSource: string; index: number; progress: MotionValue<number> }) {
-  const last = sceneFrames.length - 1;
-  const step = 1 / last;
-  const input = index === 0 ? [0, step] : index === last ? [1 - step, 1] : [(index - 1) * step, index * step, (index + 1) * step];
-  const output = index === 0 ? [1, 0] : index === last ? [0, 1] : [0, 1, 0];
-  const opacity = useTransform(progress, input, output);
-
+function SeasonScene({ source, mobileSource }: { source: string; mobileSource: string }) {
   return (
     <picture className="ef-season-frame-picture">
       <source media="(max-width: 760px)" srcSet={mobileSource} />
-      <motion.img className="ef-season-frame" src={source} alt="" aria-hidden="true" style={{ opacity }} />
+      <img className="ef-season-frame" src={source} alt="" aria-hidden="true" />
     </picture>
+  );
+}
+
+function TicketScratch({ first, second }: { first: MotionValue<number>; second: MotionValue<number> }) {
+  return (
+    <svg className="ef-ticket-scratch" viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <mask id="ef-ticket-scratch-mask">
+          <rect width="100" height="100" fill="white" />
+          <motion.path d="M -20 28 C 70 15, 210 45, 320 31" fill="none" stroke="black" strokeWidth="72" strokeLinecap="butt" style={{ pathLength: first }} />
+          <motion.path d="M -20 73 C 90 85, 210 55, 320 72" fill="none" stroke="black" strokeWidth="72" strokeLinecap="butt" style={{ pathLength: second }} />
+        </mask>
+        <linearGradient id="ef-ticket-foil" x2="0.9" y2="1">
+          <stop stopColor="#a7a8a8" />
+          <stop offset=".45" stopColor="#e5e5e2" />
+          <stop offset=".72" stopColor="#c9c9c6" />
+          <stop offset="1" stopColor="#a1a2a2" />
+        </linearGradient>
+      </defs>
+      <g mask="url(#ef-ticket-scratch-mask)">
+        <rect x="1" y="1" width="298" height="98" rx="8" fill="url(#ef-ticket-foil)" />
+      </g>
+    </svg>
   );
 }
 
@@ -96,16 +110,21 @@ const fmtDate = (d: string) => {
 
 export default function Home() {
   const [lb, setLb] = useState<number | null>(null);
-  const [reducedMotion, setReducedMotion] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   const storyRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: storyRef, offset: ["start start", "end end"] });
-  const sceneProgress = useTransform(scrollYProgress, [0, 0.65], [0, 1]);
-  const sceneScale = useTransform(scrollYProgress, [0, 0.65], [1, 1.08]);
-  const glowOpacity = useTransform(scrollYProgress, [0.14, 0.23, 0.38, 0.56], [0, 0.95, 0.76, 0]);
-  const glowScale = useTransform(scrollYProgress, [0.14, 0.38, 0.56], [0.7, 1.1, 1.5]);
-  const copyOpacity = useTransform(scrollYProgress, [0.65, 0.74], [1, 0]);
-  const copyY = useTransform(scrollYProgress, [0.65, 0.74], [0, -18]);
-  const storyChromeOpacity = useTransform(scrollYProgress, [0.7, 0.8], [1, 0]);
+  const closedOpacity = useTransform(scrollYProgress, [0, 0.12, 0.2], [1, 1, 0]);
+  const openOpacity = useTransform(scrollYProgress, [0.12, 0.2, 0.36, 0.44], [0, 1, 1, 0]);
+  const glowOpacity = useTransform(scrollYProgress, [0.15, 0.23, 0.36, 0.44], [0, 0.95, 0.78, 0]);
+  const glowScale = useTransform(scrollYProgress, [0.15, 0.3, 0.44], [0.72, 1.08, 1.5]);
+  const ticketOpacity = useTransform(scrollYProgress, [0.32, 0.44, 0.93, 1], [0, 1, 1, 0]);
+  const ticketY = useTransform(scrollYProgress, [0.32, 0.44], [140, 0]);
+  const ticketScale = useTransform(scrollYProgress, [0.32, 0.44], [0.42, 1]);
+  const ticketRotate = useTransform(scrollYProgress, [0.32, 0.44], [-5, 0]);
+  const firstScratch = useTransform(scrollYProgress, [0.5, 0.61], [0, 1]);
+  const secondScratch = useTransform(scrollYProgress, [0.62, 0.73], [0, 1]);
+  const prizeOpacity = useTransform(secondScratch, [0, 0.35, 1], [0, 0.24, 1]);
+  const promptOpacity = useTransform(scrollYProgress, [0.62, 0.69, 0.74], [1, 0.55, 0]);
 
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -132,23 +151,46 @@ export default function Home() {
       {/* ---------- CHRISTMAS CAMPAIGN ---------- */}
       <section className="ef-season-story" ref={storyRef}>
         <div className={`ef-season-stage ${reducedMotion ? "reduced-motion" : ""}`}>
-          <motion.div className="ef-season-visual winter-frost" style={{ scale: sceneScale }}>
-            {sceneFrames.map((source, index) => <SceneFrame key={source} source={source} mobileSource={mobileSceneFrames[index]} index={index} progress={sceneProgress} />)}
+          <div className="ef-season-visual" />
+          <motion.div className="ef-season-box-scene" style={{ opacity: reducedMotion ? 0 : closedOpacity }}>
+            <SeasonScene source="/christmas/scene-01.jpg" mobileSource="/christmas/scene-mobile-01.jpg" />
           </motion.div>
-          <motion.div className="ef-season-shade" />
+          <motion.div className="ef-season-box-scene" style={{ opacity: reducedMotion ? 0 : openOpacity }}>
+            <SeasonScene source="/christmas/scene-open-empty.jpg" mobileSource="/christmas/scene-mobile-open-empty.jpg" />
+          </motion.div>
+          <div className="ef-season-shade" />
           <div className="ef-season-grain" />
-          <motion.div className="ef-season-glow" aria-hidden="true" style={{ opacity: glowOpacity, scale: glowScale }} />
+          <motion.div className="ef-season-glow" aria-hidden="true" style={{ opacity: reducedMotion ? 0 : glowOpacity, scale: reducedMotion ? 0 : glowScale }} />
           <div className="ef-season-layout">
-            <motion.div className="ef-season-copy" style={{ opacity: copyOpacity, y: copyY }}>
+            <div className="ef-season-copy">
               <h1>Make this <br /><em>Christmas</em> stronger.</h1>
               <p className="ef-season-intro">Good things take work. Find your rhythm, train with people who know your name, and carry that strength into the new year.</p>
               <div className="ef-season-actions">
                 <button className="ef-season-primary" onClick={() => openEnquiry()}>Talk to our team <Arrow size={17} /></button>
                 <a className="ef-season-secondary" href="#branches">Find your branch <span aria-hidden="true">↓</span></a>
               </div>
-            </motion.div>
+            </div>
           </div>
-          <motion.div className="ef-season-progress" style={{ scaleX: scrollYProgress, opacity: storyChromeOpacity }} />
+          <motion.div
+            className="ef-season-ticket-anchor"
+          >
+            <motion.span className="ef-season-ticket-string" aria-hidden="true" style={{ opacity: reducedMotion ? 1 : ticketOpacity }} />
+            <motion.article
+              className="ef-season-ticket"
+              aria-label="Christmas and New Year 2027 offer: annual membership at 24 rupees per day"
+              style={{ opacity: reducedMotion ? 1 : ticketOpacity, y: reducedMotion ? 0 : ticketY, scale: reducedMotion ? 1 : ticketScale, rotate: reducedMotion ? 0 : ticketRotate }}
+            >
+              <img className="ef-season-ticket-art" src="/christmas/ticket-cutout.png" alt="" aria-hidden="true" />
+              <div className="ef-ticket-prize">
+                <motion.span className="ef-ticket-prize-prompt" style={{ opacity: reducedMotion ? 0 : promptOpacity }}>Scratch to reveal<br />your offer</motion.span>
+                <motion.div className="ef-ticket-prize-copy" style={{ opacity: reducedMotion ? 1 : prizeOpacity }}>
+                  <strong>₹24<span>/day</span></strong>
+                  <small>Annual membership</small>
+                </motion.div>
+                <TicketScratch first={firstScratch} second={secondScratch} />
+              </div>
+            </motion.article>
+          </motion.div>
         </div>
       </section>
 

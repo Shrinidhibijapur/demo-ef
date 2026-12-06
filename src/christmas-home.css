@@ -1,4 +1,6 @@
 /* Christmas campaign system is enabled only while the homepage is rendered. */
+html:has(.ef-christmas-home) { position: relative; }
+
 body:has(.ef-christmas-home) {
   --bg: #0d1511;
   --bg-2: #0d1511;
@@ -215,10 +217,10 @@ body:has(.ef-christmas-home) .ef-icon-bar a:hover {
   padding-inline: clamp(22px, 5.4vw, 88px);
 }
 
-/* The gift reveal pins briefly, then releases into the gym scene. */
+/* The gift reveal advances with the visitor's scroll position. */
 .ef-season-story {
   position: relative;
-  min-height: 175svh;
+  min-height: 260svh;
   background: transparent;
 }
 
@@ -244,6 +246,14 @@ body:has(.ef-christmas-home) .ef-icon-bar a:hover {
   z-index: 0;
   overflow: hidden;
   transform-origin: center;
+  background: url("/christmas/scene-06-v2.jpg") center / cover no-repeat;
+}
+
+.ef-season-box-scene {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
 }
 
 .ef-season-frame-picture {
@@ -263,7 +273,7 @@ body:has(.ef-christmas-home) .ef-icon-bar a:hover {
 }
 
 .ef-season-shade {
-  z-index: 1;
+  z-index: 2;
   background:
     linear-gradient(90deg, rgba(12, 17, 14, 0.7) 0%, rgba(12, 17, 14, 0.48) 29%, rgba(12, 17, 14, 0.12) 58%, transparent 82%),
     linear-gradient(0deg, rgba(12, 14, 12, 0.45), transparent 35%, rgba(12, 14, 12, 0.14));
@@ -305,6 +315,142 @@ body:has(.ef-christmas-home) .ef-icon-bar a:hover {
   z-index: 3;
   max-width: 610px;
   padding-top: 38px;
+}
+
+.ef-season-ticket-anchor {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ef-season-ticket-string {
+  position: absolute;
+  top: 0;
+  right: calc(clamp(30px, 5.5vw, 92px) + min(22vw, 360px));
+  width: 3px;
+  height: calc(50% - min(14.667vw, 240px));
+  min-height: 0;
+  background: linear-gradient(90deg, #6e4c20, #f6d58a 45%, #8f692d);
+  box-shadow: 0 0 9px rgba(255, 192, 79, .48);
+  transform-origin: top;
+}
+
+.ef-season-ticket {
+  position: absolute;
+  top: 50%;
+  right: clamp(30px, 5.5vw, 92px);
+  width: min(44vw, 720px);
+  aspect-ratio: 1.5;
+  transform-origin: 50% 50%;
+  translate: 0 -50%;
+  filter: drop-shadow(0 18px 32px rgba(0, 0, 0, .42));
+  pointer-events: none;
+}
+
+.ef-season-ticket-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.ef-season-ticket-string::after {
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
+  width: 9px;
+  height: 9px;
+  border: 1px solid #f3cf7b;
+  border-radius: 50%;
+  background: #8a281c;
+  box-shadow: 0 0 8px rgba(255, 192, 79, .7);
+  content: "";
+}
+
+.ef-season-ticket {
+  color: #fff4d8;
+}
+
+.ef-ticket-prize {
+  position: absolute;
+  isolation: isolate;
+  top: 53%;
+  left: 14%;
+  width: 72%;
+  height: 33%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #a7a8a8, #e5e5e2 44%, #b8b9b8);
+  color: #74141b;
+}
+
+.ef-ticket-prize strong {
+  position: relative;
+  z-index: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: clamp(28px, 5.2vw, 76px);
+  font-weight: 800;
+  letter-spacing: -.045em;
+  line-height: .84;
+}
+
+.ef-ticket-prize-copy {
+  position: relative;
+  z-index: 11;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ef-ticket-prize-prompt {
+  position: absolute;
+  z-index: 12;
+  inset: 50% 6% auto;
+  color: #565553;
+  font-size: clamp(12px, 1.5vw, 22px);
+  font-weight: 750;
+  line-height: 1.2;
+  text-align: center;
+  text-shadow: 0 1px rgba(255, 255, 255, .45);
+  transform: translateY(-50%);
+}
+
+.ef-ticket-prize strong span {
+  font-size: .38em;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+}
+
+.ef-ticket-prize small {
+  position: relative;
+  z-index: 0;
+  margin-top: 4px;
+  font-size: clamp(7px, .72vw, 11px);
+  font-weight: 800;
+  letter-spacing: .17em;
+  text-transform: uppercase;
+}
+
+.ef-ticket-scratch {
+  position: absolute;
+  z-index: 10;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 12px;
+  filter: drop-shadow(0 2px 4px rgba(55, 34, 14, .24));
+  pointer-events: none;
 }
 
 .ef-season-copy h1 {
@@ -463,7 +609,7 @@ body:has(.ef-christmas-home) .ef-icon-bar a:hover {
 .ef-season-branches {
   position: relative;
   z-index: 2;
-  margin-top: calc(-1 * (clamp(86px, 10vw, 148px) + 122px));
+  margin-top: 0;
   padding: clamp(86px, 10vw, 148px) 0 clamp(90px, 10vw, 144px);
   color: var(--season-text);
   background: transparent;
@@ -1011,16 +1157,31 @@ body:has(.ef-christmas-home) .ef-icon-bar a:hover {
     background-position: center;
   }
   .ef-season-story {
-    min-height: 175svh;
+    min-height: 240svh;
   }
   .ef-season-stage {
     top: 72px;
     height: calc(100svh - 72px);
-    min-height: 640px;
+    min-height: 0;
   }
+  .ef-season-visual { background-image: url("/christmas/scene-mobile-06-v2.jpg"); }
   .ef-season-frame {
     object-position: center;
   }
+  .ef-season-ticket {
+    top: 80%;
+    right: auto;
+    left: 24vw;
+    width: min(52vw, 280px);
+  }
+  .ef-season-ticket-string {
+    display: none;
+  }
+  .ef-season-actions { flex-wrap: nowrap; gap: 8px; }
+  .ef-season-primary,
+  .ef-season-secondary { padding-inline: 12px; font-size: 12px; }
+  .ef-ticket-prize strong { font-size: clamp(24px, 8vw, 40px); }
+  .ef-ticket-prize small { font-size: clamp(6px, 1.7vw, 9px); }
   .ef-season-glow {
     top: 64%;
     left: 50%;
@@ -1038,7 +1199,7 @@ body:has(.ef-christmas-home) .ef-icon-bar a:hover {
     padding: 32px 26px 86px;
   }
   .ef-season-copy {
-    padding-top: 22px;
+    padding-top: 72px;
   }
   .ef-season-copy h1 {
     max-width: 500px;
@@ -1079,7 +1240,7 @@ body:has(.ef-christmas-home) .ef-icon-bar a:hover {
     display: none;
   }
   .ef-season-branches {
-    padding-block: 76px 82px;
+    padding-block: 72px 82px;
   }
   .ef-branches-heading {
     display: block;
@@ -1136,7 +1297,7 @@ body:has(.ef-christmas-home) .ef-icon-bar a:hover {
 
 @media (max-width: 430px) {
   .ef-season-stage {
-    min-height: 675px;
+    min-height: 0;
   }
   .ef-season-layout {
     padding-inline: 21px;
@@ -1168,15 +1329,9 @@ body:has(.ef-christmas-home) .ef-icon-bar a:hover {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-  .ef-season-story {
-    min-height: 100svh;
-  }
-  .ef-season-stage.reduced-motion .ef-season-frame {
-    opacity: 0 !important;
-  }
-  .ef-season-stage.reduced-motion .ef-season-frame:last-child {
-    opacity: 1 !important;
-  }
+  .ef-season-story { min-height: 100svh; }
+  .ef-season-stage.reduced-motion .ef-season-box-scene { display: none; }
+  .ef-season-stage.reduced-motion .ef-ticket-scratch { display: none; }
   .ef-season-stage.reduced-motion .ef-season-glow {
     display: none;
   }
