@@ -397,7 +397,7 @@ main .section-head.center h2 { width: fit-content; max-width: 100%; margin-inlin
 .christmas-lights {
   position: absolute;
   z-index: 4;
-  height: 36px;
+  height: 48px;
   pointer-events: none;
 }
 
@@ -405,7 +405,7 @@ main .section-head.center h2 { width: fit-content; max-width: 100%; margin-inlin
   position: absolute;
   inset: 0;
   width: 100%;
-  height: 24px;
+  height: 34px;
   overflow: visible;
 }
 
@@ -419,17 +419,16 @@ main .section-head.center h2 { width: fit-content; max-width: 100%; margin-inlin
 .christmas-light {
   --bulb: #f7eee0;
   position: absolute;
-  width: 8px;
-  height: 16px;
+  width: 9px;
+  height: 17px;
   transform: translateX(-50%);
-  animation: christmas-light-glow 3s ease-in-out infinite;
   pointer-events: auto;
 }
 
 .christmas-light::before {
   position: absolute;
   top: -4px;
-  left: 2px;
+  left: 2.5px;
   width: 4px;
   height: 5px;
   border-radius: 1px 1px 0 0;
@@ -441,13 +440,19 @@ main .section-head.center h2 { width: fit-content; max-width: 100%; margin-inlin
   position: absolute;
   inset: 1px 0 0;
   border-radius: 48% 48% 52% 52% / 36% 36% 64% 64%;
-  background: radial-gradient(ellipse at 34% 25%, rgba(255,255,255,.88), transparent 28%), linear-gradient(115deg, var(--bulb-light), var(--bulb) 52%, var(--bulb-shade));
-  box-shadow: 0 0 6px 1.5px var(--bulb);
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  background: radial-gradient(ellipse at 36% 28%, rgba(255, 255, 255, 0.95), transparent 34%),
+    linear-gradient(125deg, var(--bulb-light), var(--bulb) 54%, var(--bulb-shade));
+  box-shadow: 0 0 4px 1px var(--bulb);
+  animation: christmas-light-glow 2.8s ease-in-out infinite;
+  animation-delay: inherit;
   content: "";
-  transition: filter 180ms ease, box-shadow 180ms ease;
+  transition: transform 180ms ease;
 }
 
-.christmas-light:hover::after { filter: brightness(1.35); box-shadow: 0 0 7px 2px var(--bulb); }
+.christmas-light:hover::after {
+  transform: scale(1.12);
+}
 
 .christmas-light.red { --bulb: #ef4250; --bulb-light: #ff8b91; --bulb-shade: #8b2532; }
 .christmas-light.green { --bulb: #5fa779; --bulb-light: #b1e2c2; --bulb-shade: #214438; }
@@ -456,28 +461,32 @@ main .section-head.center h2 { width: fit-content; max-width: 100%; margin-inlin
 
 @keyframes christmas-light-glow {
   0%,
+  24%,
   100% {
-    opacity: .6;
-    filter: brightness(.84) drop-shadow(0 0 2px var(--bulb));
+    opacity: .82;
+    border-color: rgba(255, 255, 255, 0.28);
+    box-shadow: 0 0 3px 0 var(--bulb);
   }
-  12% {
+  7%,
+  15% {
     opacity: 1;
-    filter: brightness(1.45) drop-shadow(0 0 10px var(--bulb)) drop-shadow(0 0 18px var(--bulb));
-  }
-  28% {
-    opacity: .68;
-    filter: brightness(.92) drop-shadow(0 0 3px var(--bulb));
+    border-color: rgba(255, 255, 255, 0.8);
+    box-shadow:
+      inset 0 0 4px rgba(255, 255, 255, 0.65),
+      0 0 6px 1.5px var(--bulb-light),
+      0 0 14px 4px var(--bulb),
+      0 0 22px 6px var(--bulb);
   }
 }
 
-.christmas-lights-nav { inset-inline: 0; bottom: -16px; }
+.christmas-lights-nav { inset-inline: 0; bottom: -28px; }
 
 @media (max-width: 760px) {
   .christmas-lights { transform: scale(.82); transform-origin: top center; }
 }
 
 @media (max-width: 430px) {
-  .christmas-lights-nav { height: 28px; bottom: -12px; }
+  .christmas-lights-nav { height: 36px; bottom: -20px; }
   .christmas-light { transform: translateX(-50%) scale(.82); transform-origin: top center; }
 }
 

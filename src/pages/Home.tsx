@@ -191,6 +191,7 @@ export default function Home() {
               </div>
             </motion.article>
           </motion.div>
+          <div className="ef-season-scroll"><span>Scroll to reveal offer</span><i /></div>
         </div>
       </section>
 
