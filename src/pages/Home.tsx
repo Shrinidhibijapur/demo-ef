@@ -114,6 +114,7 @@ export default function Home() {
   const storyRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: storyRef, offset: ["start start", "end end"] });
   const closedOpacity = useTransform(scrollYProgress, [0, 0.12, 0.2], [1, 1, 0]);
+  const promptOpacity = useTransform(scrollYProgress, [0, 0.015, 0.055], [1, 0.3, 0]);
   const openOpacity = useTransform(scrollYProgress, [0.12, 0.2, 0.36, 0.44], [0, 1, 1, 0]);
   const glowOpacity = useTransform(scrollYProgress, [0.15, 0.23, 0.36, 0.44], [0, 0.95, 0.78, 0]);
   const glowScale = useTransform(scrollYProgress, [0.15, 0.3, 0.44], [0.72, 1.08, 1.5]);
@@ -175,7 +176,7 @@ export default function Home() {
           >
             <motion.div
               className="ef-season-reveal-prompt"
-              style={{ opacity: reducedMotion ? 0 : closedOpacity }}
+              style={{ opacity: reducedMotion ? 0 : promptOpacity }}
             >
               <span>Scroll to</span>
               <strong>Reveal offer</strong>
@@ -197,7 +198,6 @@ export default function Home() {
               </div>
             </motion.article>
           </motion.div>
-          <div className="ef-season-scroll"><span>Scroll to reveal offer</span><i /></div>
         </div>
       </section>
 

@@ -342,13 +342,17 @@ body:has(.ef-christmas-home) .ef-icon-bar a:hover {
 .ef-season-reveal-prompt {
   position: absolute;
   z-index: 5;
-  top: 68%;
-  right: calc(16.5% + 70px);
-  width: min(24.5vw, 420px);
+  top: 77%;
+  right: calc(16.5% + 40px + min(12.25vw, 210px));
+  transform: translate(50%, -50%);
+  width: max-content;
+  min-width: 230px;
+  max-width: min(26vw, 340px);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 5px;
+  justify-content: center;
+  gap: 6px;
   color: #fff4d5;
   font-family: var(--body);
   text-align: center;
@@ -707,12 +711,12 @@ main .ef-christmas-home .ef-season-copy h1::after {
 }
 
 .ef-branches-heading > p {
-  max-width: 360px;
+  max-width: 390px;
   padding-bottom: 6px;
-  color: #e5e1d8;
-  font-size: 14.5px;
-  font-weight: 500;
-  line-height: 1.7;
+  color: #f2eee5;
+  font-size: 16.5px;
+  font-weight: 700;
+  line-height: 1.65;
 }
 
 .ef-branch-grid {
@@ -761,8 +765,8 @@ main .ef-christmas-home .ef-season-copy h1::after {
   top: 22px;
   left: 24px;
   color: #e1c98f;
-  font-size: 11px;
-  font-weight: 700;
+  font-size: 13px;
+  font-weight: 800;
   letter-spacing: 0.12em;
 }
 
@@ -785,8 +789,9 @@ main .ef-christmas-home .ef-season-copy h1::after {
 }
 
 .ef-branch-card-copy span {
-  color: rgba(255, 255, 255, 0.78);
-  font-size: 12px;
+  color: #f2eee5;
+  font-size: 16px;
+  font-weight: 700;
 }
 
 .ef-branch-arrow {
@@ -949,10 +954,13 @@ main .ef-christmas-home .ef-season-copy h1::after {
   align-items: center;
 }
 
-.ef-christmas-home .ef-about-text {
+.ef-christmas-home .ef-about-text,
+.ef-christmas-home .ef-about-text p {
   gap: 22px;
-  font-size: 14px;
-  line-height: 1.8;
+  color: #f2eee5;
+  font-size: 16.5px;
+  font-weight: 700;
+  line-height: 1.75;
 }
 
 .ef-christmas-home .ef-about-text strong {
@@ -1014,9 +1022,10 @@ main .ef-christmas-home .ef-season-copy h1::after {
 }
 
 .ef-christmas-home .ef-why-lede {
-  max-width: 560px;
-  color: #d0cec5;
-  font-size: 14px;
+  max-width: 580px;
+  color: #f2eee5;
+  font-size: 16.5px;
+  font-weight: 700;
   line-height: 1.7;
 }
 
@@ -1037,8 +1046,9 @@ main .ef-christmas-home .ef-season-copy h1::after {
 }
 
 .ef-christmas-home .ef-work p {
-  color: #bcbab0;
-  font-size: 13px;
+  color: #e8e4da;
+  font-size: 15.5px;
+  font-weight: 700;
   line-height: 1.65;
 }
 
@@ -1253,11 +1263,13 @@ main .ef-christmas-home .ef-season-copy h1::after {
     display: none;
   }
   .ef-season-reveal-prompt {
-    top: 70%;
+    top: 72%;
     right: auto;
     left: 50%;
-    width: min(76vw, 360px);
-    transform: translateX(-50%);
+    width: max-content;
+    min-width: 210px;
+    max-width: min(76vw, 310px);
+    transform: translate(-50%, -50%);
   }
   .ef-season-actions { flex-wrap: wrap; gap: 10px; }
   .ef-season-primary,
@@ -1334,9 +1346,10 @@ main .ef-christmas-home .ef-season-copy h1::after {
     margin-bottom: 28px;
   }
   .ef-branches-heading > p {
-    max-width: 72%;
+    max-width: 90%;
     margin-top: 18px;
-    font-size: 13px;
+    font-size: 15px;
+    font-weight: 700;
   }
   .ef-branches-heading h2 {
     font-size: clamp(42px, 10vw, 60px);
