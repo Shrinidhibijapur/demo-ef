@@ -3730,3 +3730,37 @@ input[type="range"]::-moz-range-thumb {
     font-size: 14px;
   }
 }
+
+.btn-enquire.nav-art {
+  width: 240px;
+  height: 58px;
+  padding: 0 90px 0 0;
+  position: relative;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: #fff;
+  text-shadow: none;
+}
+
+.nav-art-image {
+  position: absolute;
+  inset: 0;
+  background: url("/christmas/enquire-art.png") center / 240px 58px no-repeat;
+  pointer-events: none;
+}
+
+.nav-art-label {
+  position: relative;
+  z-index: 1;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 800;
+  text-shadow: none;
+}
+
+.btn-enquire.nav-art:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}

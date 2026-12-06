@@ -124,7 +124,6 @@ export default function Home() {
   const firstScratch = useTransform(scrollYProgress, [0.5, 0.61], [0, 1]);
   const secondScratch = useTransform(scrollYProgress, [0.62, 0.73], [0, 1]);
   const prizeOpacity = useTransform(secondScratch, [0, 0.35, 1], [0, 0.24, 1]);
-  const promptOpacity = useTransform(scrollYProgress, [0.62, 0.69, 0.74], [1, 0.55, 0]);
 
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -163,7 +162,7 @@ export default function Home() {
           <motion.div className="ef-season-glow" aria-hidden="true" style={{ opacity: reducedMotion ? 0 : glowOpacity, scale: reducedMotion ? 0 : glowScale }} />
           <div className="ef-season-layout">
             <div className="ef-season-copy">
-              <h1>Make this <br /><em>Christmas</em> stronger.</h1>
+              <h1><img className="ef-season-headline-art" src="/christmas/headline-art.png" alt="Make this Christmas stronger" /></h1>
               <p className="ef-season-intro">Good things take work. Find your rhythm, train with people who know your name, and carry that strength into the new year.</p>
               <div className="ef-season-actions">
                 <button className="ef-season-primary" onClick={() => openEnquiry()}>Talk to our team <Arrow size={17} /></button>
@@ -174,6 +173,14 @@ export default function Home() {
           <motion.div
             className="ef-season-ticket-anchor"
           >
+            <motion.div
+              className="ef-season-reveal-prompt"
+              style={{ opacity: reducedMotion ? 0 : closedOpacity }}
+            >
+              <span>Scroll to</span>
+              <strong>Reveal offer</strong>
+              <span className="ef-season-reveal-arrows" aria-hidden="true"><i /><i /></span>
+            </motion.div>
             <motion.span className="ef-season-ticket-string" aria-hidden="true" style={{ opacity: reducedMotion ? 1 : ticketOpacity }} />
             <motion.article
               className="ef-season-ticket"
@@ -182,7 +189,6 @@ export default function Home() {
             >
               <img className="ef-season-ticket-art" src="/christmas/ticket-cutout.png" alt="" aria-hidden="true" />
               <div className="ef-ticket-prize">
-                <motion.span className="ef-ticket-prize-prompt" style={{ opacity: reducedMotion ? 0 : promptOpacity }}>Scratch to reveal<br />your offer</motion.span>
                 <motion.div className="ef-ticket-prize-copy" style={{ opacity: reducedMotion ? 1 : prizeOpacity }}>
                   <strong>₹24<span>/day</span></strong>
                   <small>Annual membership</small>
