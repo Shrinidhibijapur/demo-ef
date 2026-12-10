@@ -994,18 +994,24 @@ main .ef-christmas-home .ef-season-copy h1::after {
 }
 
 .ef-christmas-home .ef-why {
-  grid-template-columns: 0.92fr 1.08fr;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
   width: 100%;
-  max-width: 1320px;
+  max-width: 1400px;
   margin-inline: auto;
-  padding-inline: clamp(22px, 5.4vw, 88px);
+  padding-inline: clamp(20px, 3.2vw, 52px);
   box-sizing: border-box;
-  gap: clamp(32px, 5vw, 72px);
+  gap: clamp(28px, 4vw, 56px);
   background: transparent;
 }
 
 .ef-christmas-home .ef-why-img {
-  filter: saturate(0.52);
+  width: 100%;
+  aspect-ratio: 1.06;
+  background-position: 42% 20%;
+  background-size: cover;
+  border-radius: 4px;
+  filter: saturate(0.75);
 }
 
 .ef-christmas-home .ef-why-panel {
@@ -1114,6 +1120,15 @@ main .ef-christmas-home .ef-season-copy h1::after {
 .ef-christmas-home .ef-count-pair:hover .ef-count-img img {
   transform: scale(1.055);
   filter: saturate(1.08) brightness(1.06);
+}
+
+.ef-christmas-home .ef-count-pair:nth-child(6) .ef-count-img img {
+  transform: scale(1.18);
+  transform-origin: center;
+}
+
+.ef-christmas-home .ef-count-pair:nth-child(6):hover .ef-count-img img {
+  transform: scale(1.24);
 }
 
 .ef-christmas-home .ef-count-pair:hover .ef-count {
