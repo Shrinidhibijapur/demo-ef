@@ -264,7 +264,7 @@ export default function Home() {
 
       {/* ---------- WHY CHOOSE US ---------- */}
       <section className="ef-why">
-        <div className="ef-why-img winter-frost" style={{ backgroundImage: "url('/classic/Personal%20Trainer%20Coaching%20a%20Dumbbell%20Curl.png')" }} />
+        <div className="ef-why-img winter-frost" style={{ backgroundImage: "url('/classic/why-coaching.jpg')" }} />
         <div className="ef-why-panel">
           <div className="ef-why-inner">
             <Reveal>
