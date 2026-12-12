@@ -36,7 +36,7 @@ export const branches: Branch[] = [
     short: "KSL",
     address: "#1833, 3rd & 4th Floor, 14th Cross Rd, 2nd Stage, Kumaraswamy Layout, Bengaluru",
     hours: { weekdays: "05:00 – 23:00", sunday: "Open · reduced slots" },
-    phone: "+91 63643 54283",
+    phone: "+91 96112 90907",
     mapQuery: "Evolution Fitness, 14th Cross Rd, Kumaraswamy Layout 2nd Stage, Bengaluru",
     coords: "12.9059806,77.5584138",
     floors: "Two floors",
